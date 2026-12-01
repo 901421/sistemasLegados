@@ -12,7 +12,9 @@ La grabación pierde agudos y deforma la onda. Los conversores que se fijan en l
 2. **Decodificación.** Por programación dinámica (como en el algoritmo de Viterbi) se busca la secuencia de bits que mejor explica la señal ecualizada.
 3. **Zonas sin señal.** Donde la calidad cae, el programa simula la onda de cada secuencia candidata, con la deformación medida en la parte sana de alrededor, y elige la que más se parece a la grabada. La búsqueda es guiada, no exhaustiva, y no usa el checksum.
 4. **Comprobación.** La posición del final del bloque, la coherencia del código y de los datos, el checksum y la carga en FUSE. El checksum es un XOR de 8 bits y acierta por azar 1 de cada 256 veces, así que solo confirma.
-5. **Creación del tzx.** Con los bits obtenidos se genera un wav limpio a velocidad estándar, que wav2pzx y tapeconv convierten en tzx. Los bloques del tzx se comparan byte a byte con los decodificados.
+5. **Creación del tzx.** Con los bits obtenidos se genera un wav limpio a velocidad estándar, con un tono guía al final, que `audio2tape -r` (fuse-emulator-utils) convierte en tzx de bloques estándar. Después, `herramientas/marca_paradas.py` pone 1 s de pausa tras cada bloque y una marca de «parar la cinta» al final de cada programa, sin cambiar los datos. Los bloques del tzx se comparan byte a byte con los decodificados.
+
+Antes se usó wav2pzx con tapeconv. Los datos salían iguales, pero en el tzx se perdía un bit al final de los bloques pequeños al volver a pasarlo a audio, y en FUSE solo cargaba con la carga acelerada. Comparar los bytes no bastaba para dar por bueno el tzx.
 
 El programa es `herramientas/reconstruye_bloque.py` (Python, numpy y scipy). Dos datos se leen a mano y se le pasan como parámetro: la longitud del bloque, que está en el cargador (`LD DE,49052`, más flag y checksum), y el final reconocible del bloque.
 
@@ -25,7 +27,11 @@ El programa es `herramientas/reconstruye_bloque.py` (Python, numpy y scipy). Dos
 | ¿1942? | No recuperado. Cargador verificado; en el bloque grande sobra un bit que no se ha localizado y hay un tramo con muy poca señal |
 | Goonies | No recuperado. Corte de unos 30 bits en el que la onda no distingue entre candidatas |
 
-En Rambo, la corrección manual cambia `50 3D AB 56` por `60 3D B6 AA` en una fila de un gráfico. Se dedujo de las filas vecinas cuando ya se sabía que el checksum fallaba (XOR 209). Por eso el XOR 0 final no la confirma de forma independiente, aunque es también la lectura que mejor se ajusta a la onda de las 12 comparadas. En FUSE solo se han probado los primeros instantes de la partida.
+En Rambo, la corrección manual cambia `50 3D AB 56` por `60 3D B6 AA` en una fila de un gráfico. Se dedujo de las filas vecinas cuando ya se sabía que el checksum fallaba (XOR 209). Por eso el XOR 0 final no la confirma de forma independiente, aunque es también la lectura que mejor se ajusta a la onda de las 12 comparadas. En FUSE solo se han probado los primeros instantes de la partida. A velocidad real se ha comprobado el principio de la carga (cabecera, cargador y pantalla); el bloque entero, solo con la carga acelerada.
+
+## Carga en FUSE
+
+`caraA.tzx` contiene Rambo, Enduro y Cavelon; `caraB.tzx`, Cobra. Para cada programa: reset, `LOAD ""` y Enter. En Enduro (tras `CARGADOR`) y en Cavelon (tras la pantalla de carga) hay que pulsar F8 para que la cinta siga, y ninguna otra tecla hasta que arranque.
 
 ## Cómo repetirlo
 

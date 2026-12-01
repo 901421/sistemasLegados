@@ -4,7 +4,7 @@ Sin enviar. El método completo está en `docs/memoria-recuperacion.md`.
 
 ## Qué se ha hecho
 
-Los conversores de la web no sacan los bloques grandes de algunos programas. Se han decodificado con programas propios en Python, que deshacen la deformación de la onda y buscan los bits más probables. En los tramos con muy poca señal se comparan secuencias de bits candidatas con la onda grabada. Con esos bits se genera un wav limpio, y ese wav es el que se convierte a tzx con wav2pzx.
+Los conversores de la web no sacan los bloques grandes de algunos programas. Se han decodificado con programas propios en Python, que deshacen la deformación de la onda y buscan los bits más probables. En los tramos con muy poca señal se comparan secuencias de bits candidatas con la onda grabada. Con esos bits se genera un wav limpio, y ese wav es el que se convierte a tzx con `audio2tape`. Al tzx se le añaden pausas y marcas de «parar la cinta» entre programas, sin cambiar los datos.
 
 Hay tres casos distintos:
 
@@ -31,7 +31,7 @@ Buenas tardes:
 
 Soy Imad, NIP 901421, y estoy haciendo la práctica 4 de forma individual. Ya he digitalizado las dos caras de la cinta, salvo el principio de la cara A, y tengo cuatro programas que cargan en FUSE. Antes de entregar quería consultarle unas dudas:
 
-1. Los conversores de la web no sacan algunos bloques de mi grabación, así que los decodifico con programas en Python. Con los bits obtenidos genero un wav limpio y lo paso a tzx con wav2pzx. ¿Es válido, o el tzx tiene que salir directamente del wav grabado?
+1. Los conversores de la web no sacan algunos bloques de mi grabación, así que los decodifico con programas en Python. Con los bits obtenidos genero un wav limpio, lo paso a tzx con audio2tape y añado marcas de parada entre programas. ¿Es válido, o el tzx tiene que salir directamente del wav grabado?
 2. En un programa (Rambo) hay tres zonas con muy poca señal. Los bits los elige el programa comparando las secuencias posibles con la onda grabada. ¿Puedo entregarlo como recuperado si explico en la memoria que esas zonas están reconstruidas?
 3. En ese mismo programa corregí además a mano 3 bytes de un gráfico, deducidos de las filas vecinas, cuando ya sabía que el checksum fallaba. Con ellos el checksum es correcto y el juego carga. ¿Lo acepta si lo indico, o prefiere que conste como no recuperado?
 4. ¿Puede el tzx de una cara juntar bloques de varias grabaciones de esa cara, indicando de cuál sale cada uno?

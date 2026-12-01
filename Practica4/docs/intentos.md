@@ -116,6 +116,8 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 3 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | el mismo wav, solo Cavelon | `cavelon.tzx` (fuera del repo) | 6 bloques | Checksum PASS en los seis |
 | 4 (prueba) | caraB-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques de Cobra | `cobra.tzx` (fuera del repo) | 5 bloques | Iguales byte a byte a los decodificados |
 | 5 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques de Rambo (el último, reconstruido) | `rambo.tzx` (fuera del repo) | 5 bloques | Iguales byte a byte a los de origen |
+| 6 (prueba) | caraA-toma1 y caraB-toma1 | wav2pzx 3.0 + tapeconv | wav limpio de los cuatro programas, en el orden de la cinta | primeros `caraA.tzx` y `caraB.tzx` (sustituidos) | 18 y 5 bloques | Datos iguales byte a byte, pero al volver a audio los bloques pequeños salen con un bit menos. A velocidad real no carga (prueba 7) |
+| 7 | caraA-toma1 y caraB-toma1 | audio2tape 1.4.3 (`-r`) | wav limpio con cola de tono guía; después, `marca_paradas.py`: pausa de 1 s y «parar la cinta» tras cada programa | `tzx/caraA.tzx` y `tzx/caraB.tzx` (provisionales) | 18 y 5 bloques `0x10`, PASS | Datos iguales byte a byte. Comprobado en audio: todos los bloques de la A, salvo los de 49054 y 37218 bytes, en los que falla el analizador (el de 49054 falla también con el wav limpio de la B) |
 
 ## Pruebas de carga (paso 3)
 | Prueba | tzx | Orden en la cara | Programa (nombre de cabecera) | ¿Carga? | ¿Se ejecuta? | Error o comportamiento | Captura |
@@ -125,6 +127,16 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 3 | `cavelon.tzx` | — | cavelon | Sí | Sí | Menú, instrucciones y partida | `cavelon_menu.png`, `m.png` (fuera del repo) |
 | 4 (2026-12-01, FUSE 1.10.1, 48K) | `cobra.tzx` | — | COBRA | Sí | Sí | Menú y partida (marcador 700, vidas que bajan) | `cobra_menu.png`, `cobra_juego1.png`, `cobra_juego2.png` (fuera del repo) |
 | 5 (2026-12-01, FUSE 1.10.1, 48K) | `rambo.tzx` | — | RAMBO | Sí | Sí | Menú, nombre y partida. Bloque reconstruido (reintento 5): probados solo los primeros instantes del juego | `rambo_menu.png`, `rambo_juego1.png`, `rambo_juego2.png` (fuera del repo) |
+| 6 (2026-12-01) | primer `caraA.tzx` (wav2pzx), carga acelerada | 1 y 2 | RAMBO; después, ENDURO | Rambo sí; Enduro no | Rambo sí | Sin marcas de parada, la cinta llega al final, vuelve al principio y carga Rambo otra vez | — |
+| 7 | el mismo, velocidad real y F8 | 1 a 3 | RAMBO, ENDURO, cavelon | No | No | Sin rayas de carga en ninguno de los tres | — |
+| 8 | `tzx/caraA.tzx` (conversión 7), carga acelerada | 1 a 3 | RAMBO, ENDURO, cavelon | Rambo y Enduro sí; Cavelon no | Rambo sin probar; Enduro sí | Cavelon: error de manejo probable. Esperaba la cinta, se pulsó ESPACIO (BREAK) en vez de F8 y quedó en negro | — |
+| 9 | `tzx/caraA.tzx`, tras cerrar y abrir FUSE | 1 | RAMBO | Sí | Sí | Menú y partida | `caraA_rambo_juego.png` |
+| 10 | `tzx/caraA.tzx`, reset y `LOAD ""` | 2 | ENDURO | Sí, con F8 tras `CARGADOR` | Sí | Demo | `caraA_enduro_*.png` |
+| 11 | `tzx/caraA.tzx`, reset y `LOAD ""` | 3 | cavelon | Sí, con F8 tras la pantalla de carga | Sí | Menú, instrucciones y comienzo de la partida | `caraA_cavelon_*.png` |
+| 12 | `tzx/caraB.tzx` | 1 | COBRA | Sí | Sí | Menú y partida | `caraB_cobra_*.png` |
+| 13 | `tzx/caraA.tzx`, velocidad real (mismas opciones que la 7) | 1 | RAMBO | Solo el principio (45 s) | — | Cabecera, cargador y pantalla correctos. El bloque entero no se ha cargado a velocidad real | `caraA_rambo_vreal1.png`, `caraA_rambo_vreal2.png` |
+
+Pruebas 6 a 13: FUSE 1.10.1, 48K; capturas fuera del repo, en `sl-p4\pruebas\`. Para cargar `caraA.tzx` hay que pulsar F8 (play) cuando la cinta espera: en Enduro tras `CARGADOR` y en Cavelon tras la pantalla de carga. La prueba 7 falla y la 13 no con las mismas opciones: el cambio está en el tzx, aunque no se ha identificado qué lo causaba. Las pruebas 1 a 5 (wav2pzx) solo cargaron con la carga acelerada.
 
 ## Reintentos (paso 4)
 | Reintento | Programa | Qué se cambió (wav o tzx) | Resultado | Captura |
