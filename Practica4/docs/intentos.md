@@ -134,6 +134,7 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 3 | Rambo, Goonies, 1942, Cobra y 10:31-14:43 de la B | Ecualizador no lineal (x, x², x³ y valor absoluto) ajustado por tramos | Controles de Great (118 y 3049 bytes) exactos. Verificado el cargador `TRANSTAPE` de Rambo y Cobra (77 bytes). Ningún bloque grande: Cobra da unos 49050 bytes y Rambo unos 49180, de 49054 esperados según ese cargador. Corrección: esas cuentas no incluían los 12-13 primeros bytes ni descontaban la cola de ruido (ver reintento 4) | — |
 | 4 | Cobra | Mismas lecturas del reintento 3, cortando la cola de ruido a 49054 bytes | XOR 0 sin cambiar bits; lectura lineal (6 de 8 votos) y no lineal (8 de 8) idénticas. En 0xFFF4 hay `JP A67C` y en 0xFFFF un `18` (interrupciones IM2). Carga y se ejecuta | prueba 4 |
 | 5 | Rambo | Reconstrucción de cuatro zonas (ver abajo) | XOR 0. Carga y se ejecuta; no es una lectura directa | prueba 5 |
+| 6 | ¿1942? (cara B, 0:45) y Goonies | Modelo de bits a onda; en ¿1942?, con seguimiento de la velocidad de la cinta | Ninguno recuperado (ver abajo) | — |
 
 Reconstrucción de Rambo (reintento 5). El final se reconoce (`F5 3E 01 32 55 FF F1 FB C9 00 00 18` desde 0xFFF4) y sobraban 11 bits en la lectura usada. Donde la señal se debilita, un bit 1 se leía como dos ceros. Modelo de bits a onda, ajustado con la señal limpia de alrededor:
 
@@ -146,6 +147,11 @@ Reconstrucción de Rambo (reintento 5). El final se reconoce (`F5 3E 01 32 55 FF
 
 En las tres primeras no se usó el XOR: de 1728 combinaciones, solo la mejor por forma de onda deja el final en su sitio (daba XOR 209). La cuarta se cambió sabiendo ya que el XOR fallaba, así que es la menos segura.
 En los menús de Cobra y Rambo se ven líneas de puntos en la parte alta de la pantalla; la causa no está comprobada.
+
+Reintento 6:
+- **¿1942?** Cargador `TRANSTAPE` verificado (102 bytes, XOR 0, primeros 76 bytes iguales a los de Cobra y Rambo): pide 49054 bytes. Resueltas las lecturas dudosas de 31576, 37232 y 48951. Al encajar 48951 sobra un bit antes de 48805; el modelo no señala dónde. Las ristras de 40 o más ceros (738) tienen el número exacto. Hipótesis de 48374 (`E5` por `EA`, según el dibujo): XOR 142, no confirmada y sin apoyo de la onda. Los peores ajustes están en 7064 y 7176-7224 (muy poca señal). Una lectura daba XOR 0 con el final desplazado un bit: descartada.
+- **Goonies.** Principio y final compatibles con 49054 bytes, con el cargador sin verificar. Corte de unos 30 bits en torno a 32777: los mejores candidatos empatan (resto de 0,1877 a 0,1883). No se rellena. Sin repaso completo del bloque.
+- `herramientas/reconstruye_bloque.py` reproduce byte a byte los bloques de Cobra (lectura directa) y Rambo (tres zonas automáticas y la corrección manual declarada de 43593).
 
 ## Resultado final por programa
 | Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
