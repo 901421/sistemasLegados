@@ -57,7 +57,7 @@ Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la 
 | 3:39-4:00 | Bloques sin identificar | Sin checksum correcto |
 | 4:20 | `Program: "RAMBO"`, 34 bytes | Cabecera y datos: checksum correcto |
 | 4:31-4:38 | `Bytes: "TRANSTAPE"`, 75 bytes, inicio 16384 | Cabecera y datos: XOR correcto (24 lecturas iguales con cada ecualizador, y mismos 77 bytes que en Cobra). Su código pide 49052 bytes |
-| 4:41-8:53 | Bloque de unos 49000 bytes | Sin checksum correcto |
+| 4:41-8:53 | Bloque de 49054 bytes | Lectura directa sin XOR correcto; reconstruido con XOR 0 (reintento 5) |
 | 8:55-13:26 | `Program: "GOONIES"`, 34 bytes; último bloque de 253 s | Cabecera correcta; resto sin checksum correcto |
 | 13:27 | `Program: "ENDURO"`, 20 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
 | 13:37 | `Bytes: "  CARGADOR"`, 354 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
@@ -89,7 +89,7 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 0:12-4:48 | Programa sin identificar (¿1942?), `Bytes: "TRANSTAPE"` de 100 bytes y bloque de 243 s | Solo la cabecera `TRANSTAPE` correcta |
 | 4:48 | `Program: "COBRA"`, 54 bytes | Cabecera y datos: checksum correcto |
 | 5:02 | `Bytes: "TRANSTAPE"`, 75 bytes | Cabecera y datos: XOR correcto (mismos 77 bytes que en Rambo) |
-| 5:11 | Bloque de 266 s | Sin checksum correcto |
+| 5:11 | Bloque de 49054 bytes | XOR correcto (reintento 4) |
 | 10:31-14:43 | Programa sin identificar, con un bloque de 215 s | Sin verificar |
 | 14:44 | Dos bloques sin identificar | Sin verificar |
 | 15:07 | `Program: "ATIC"`, 388 bytes | Cabecera y datos: checksum correcto |
@@ -114,6 +114,8 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 1 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques verificados de Enduro y Cavelon | `prueba1.tzx` (fuera del repo) | 13 bloques | Iguales byte a byte a los decodificados |
 | 2 (prueba) | caraA-toma1 | audio2tape 1.4.3 | el mismo wav, con cola de tono | `prueba2.tzx` (fuera del repo) | 13 bloques, PASS | Iguales byte a byte; sin probar en FUSE |
 | 3 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | el mismo wav, solo Cavelon | `cavelon.tzx` (fuera del repo) | 6 bloques | Checksum PASS en los seis |
+| 4 (prueba) | caraB-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques de Cobra | `cobra.tzx` (fuera del repo) | 5 bloques | Iguales byte a byte a los decodificados |
+| 5 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques de Rambo (el último, reconstruido) | `rambo.tzx` (fuera del repo) | 5 bloques | Iguales byte a byte a los de origen |
 
 ## Pruebas de carga (paso 3)
 | Prueba | tzx | Orden en la cara | Programa (nombre de cabecera) | ¿Carga? | ¿Se ejecuta? | Error o comportamiento | Captura |
@@ -121,13 +123,29 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 1 (2026-12-01, FUSE 1.10.1, 48K) | `prueba1.tzx` | — | ENDURO | Sí | Sí | Demo y tabla de récords | `enduro1.png` a `enduro4.png` (fuera del repo) |
 | 2 | `prueba1.tzx` tras reset | — | cavelon | No probado | — | La cinta siguió girando durante Enduro y volvió al principio: cargó Enduro otra vez. Hay que pararla al arrancar el juego | — |
 | 3 | `cavelon.tzx` | — | cavelon | Sí | Sí | Menú, instrucciones y partida | `cavelon_menu.png`, `m.png` (fuera del repo) |
+| 4 (2026-12-01, FUSE 1.10.1, 48K) | `cobra.tzx` | — | COBRA | Sí | Sí | Menú y partida (marcador 700, vidas que bajan) | `cobra_menu.png`, `cobra_juego1.png`, `cobra_juego2.png` (fuera del repo) |
+| 5 (2026-12-01, FUSE 1.10.1, 48K) | `rambo.tzx` | — | RAMBO | Sí | Sí | Menú, nombre y partida. Bloque reconstruido (reintento 5): probados solo los primeros instantes del juego | `rambo_menu.png`, `rambo_juego1.png`, `rambo_juego2.png` (fuera del repo) |
 
 ## Reintentos (paso 4)
 | Reintento | Programa | Qué se cambió (wav o tzx) | Resultado | Captura |
 |---|---|---|---|---|
 | 1 | Enduro, Cavelon | Decodificación por bloques y wav limpio (`decodifica_cruces.py`) | Los dos completos; cargan y se ejecutan | pruebas 1 y 3 |
 | 2 | Cara B, 15:07-27:10 | Clasificador (red neuronal) | Sin mejora | — |
-| 3 | Rambo, Goonies, 1942, Cobra y 10:31-14:43 de la B | Ecualizador no lineal (x, x², x³ y valor absoluto) ajustado por tramos | Controles de Great (118 y 3049 bytes) exactos. Verificado el cargador `TRANSTAPE` de Rambo y Cobra (77 bytes). Ningún bloque grande: Cobra da unos 49050 bytes y Rambo unos 49180, de 49054 esperados según ese cargador | — |
+| 3 | Rambo, Goonies, 1942, Cobra y 10:31-14:43 de la B | Ecualizador no lineal (x, x², x³ y valor absoluto) ajustado por tramos | Controles de Great (118 y 3049 bytes) exactos. Verificado el cargador `TRANSTAPE` de Rambo y Cobra (77 bytes). Ningún bloque grande: Cobra da unos 49050 bytes y Rambo unos 49180, de 49054 esperados según ese cargador. Corrección: esas cuentas no incluían los 12-13 primeros bytes ni descontaban la cola de ruido (ver reintento 4) | — |
+| 4 | Cobra | Mismas lecturas del reintento 3, cortando la cola de ruido a 49054 bytes | XOR 0 sin cambiar bits; lectura lineal (6 de 8 votos) y no lineal (8 de 8) idénticas. En 0xFFF4 hay `JP A67C` y en 0xFFFF un `18` (interrupciones IM2). Carga y se ejecuta | prueba 4 |
+| 5 | Rambo | Reconstrucción de cuatro zonas (ver abajo) | XOR 0. Carga y se ejecuta; no es una lectura directa | prueba 5 |
+
+Reconstrucción de Rambo (reintento 5). El final se reconoce (`F5 3E 01 32 55 FF F1 FB C9 00 00 18` desde 0xFFF4) y sobraban 11 bits en la lectura usada. Donde la señal se debilita, un bit 1 se leía como dos ceros. Modelo de bits a onda, ajustado con la señal limpia de alrededor:
+
+| Byte | Segundo del wav | Elección | Comprobación aparte |
+|---|---|---|---|
+| 23454 | 398,0 | Mejor ajuste a la onda | Código Z80 coherente |
+| 38311 | 468,6 | Mejor ajuste a la onda | Tabla de direcciones con la misma pauta que sus vecinas |
+| 45091 | 504,4 | Mejor ajuste a la onda | Gráfico simétrico |
+| 43593 | sin calcular | Por las filas vecinas del gráfico: `50 3D AB 56` pasa a `60 3D B6 AA` | Mejor ajuste a la onda de 12 lecturas; única de 54 con XOR 0 |
+
+En las tres primeras no se usó el XOR: de 1728 combinaciones, solo la mejor por forma de onda deja el final en su sitio (daba XOR 209). La cuarta se cambió sabiendo ya que el XOR fallaba, así que es la menos segura.
+En los menús de Cobra y Rambo se ven líneas de puntos en la parte alta de la pantalla; la causa no está comprobada.
 
 ## Resultado final por programa
 | Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
