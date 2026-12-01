@@ -62,15 +62,15 @@ Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la 
 | 13:27 | `Program: "ENDURO"`, 20 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
 | 13:37 | `Bytes: "  CARGADOR"`, 354 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
 | 13:48 | 9218 bytes sin cabecera | XOR correcto (`analiza_wav.py`) |
-| 14:35-17:55 | Datos de Enduro con cargador propio | Sin resolver |
+| 14:35-17:55 | Bloque de 37218 bytes sin cabecera | XOR correcto, 13 variantes. Velocidad estándar (no es turbo). El cargador toma la longitud, 37216, de la dirección 0x104 del bloque anterior |
 | 17:56 | 1538 bytes sin cabecera | XOR correcto (`analiza_wav.py`) |
 | 18:20 | `Program: "Aspar48"`, 296 bytes | Cabecera correcta; datos sin checksum correcto |
 | 18:31 | `Bytes: "t:aspar$"`, 6932 bytes, inicio 30000 | Cabecera correcta; datos sin checksum correcto |
 | 19:21-22:45 | `Bytes: "codasp"`, 36440 bytes, inicio 29096; datos de 198 s | Cabecera correcta; datos sin checksum correcto |
 | 22:46-23:37 | Programa sin identificar (por orden, posible Pool) | Sin verificar |
 | 23:38 | `Program: "cavelon"`, 348 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
-| 23:49 | `Bytes: "scr"`, 6912 bytes | Cabecera correcta; datos **no verificados** (corregido: de 110 variantes pasan 2 distintas, puede ser azar) |
-| 24:43 | `Program: "CAVELON"`, 39482 bytes | Cabecera correcta; datos cortados a los 140 s (unos 27300 de 39484 bytes): hay caídas de señal hacia 27:10-27:49 |
+| 23:49 | `Bytes: "scr"`, 6912 bytes | Cabecera y datos: XOR correcto (29 variantes iguales) |
+| 24:43 | `Program: "CAVELON"`, anuncia 39482 bytes | Cabecera y datos: XOR correcto con 27330 bytes (36 variantes iguales). El cargador pide 27000 y no comprueba el resultado: la longitud anunciada no es la real. La señal de 27:10-27:49 va después del bloque |
 | 27:50 | `Program: "great"`, 116 bytes | Cabecera y datos: checksum correcto |
 | 28:00 | `Bytes: "great "` + símbolo, 3047 bytes, inicio 32768 | Cabecera y datos: checksum correcto |
 | 28:30 | `Bytes: "escape cm"`, 41472 bytes, inicio 24064 | Cabecera correcta; datos cortados a los 26 s (unos 4700 bytes) porque se acaba la cinta (llegó sola al final, según Imad): no recuperable de esta cara |
@@ -78,7 +78,9 @@ Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la 
 - Armónicos del tono guía respecto a la fundamental (2026-12-01; onda cuadrada ideal: 2.º nulo, 3.º -9,5 dB). Cavelon y Great: 2.º de -33 a -35 dB y 3.º de -19 a -22. Aspar, Atic, Scuba, Superman y Moonbuggy: 2.º de -18 a -30 y 3.º de -22 a -27. Cara B, 10:31-14:43: 2.º de -14 a -17 y 3.º de -28 a -32. Rambo, Goonies, Cobra y TRANSTAPE: 2.º de -6 a -13 y 3.º de -19 a -31 (onda muy asimétrica, que un filtro lineal no corrige). Enduro no medido. Corrección: antes se anotó que Cavelon y Great conservan los agudos; solo tienen unos 2-4 dB más que Aspar. La causa (azimut, grabador original o Thomson) no está demostrada.
 - Corrección: una cabecera desplazada un bit conserva el XOR. La primera lectura dio por buenas cabeceras falsas; ahora se exige nombre legible (`herramientas/decodifica_cinta.py`).
 - Sin ruidos raros en la cara A, según Imad.
-- `audio2tape` sobre la cara completa solo da 3 bloques, ninguno válido. Todavía no hay tzx.
+- `audio2tape` sobre la cara completa solo da 3 bloques, ninguno válido.
+- **`decodifica_cruces.py`** (2026-12-01): cruces por cero bloque a bloque, con filtros por bloque y fusión de pulsos cortos. Da 18 bloques con XOR correcto desde 13:27 (los 7 de Enduro, los 6 de Cavelon y 5 de Great) y ninguno antes; en la cara B, solo la cabecera `Program: "ADASTRA"` (0:12, 19 variantes). Enduro fallaba porque el principio de su tono guía (unos 2 s) llega muy débil y porque el umbral se calculaba para todo el wav.
+- Dos defectos del script corregidos antes de usarlo: no detectaba los tonos guía de Enduro y aceptaba como buenos dos bloques casi todo ceros de la cara B; además exige nombre legible en las cabeceras.
 
 Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27:10 solo hay ruido. `analiza_wav.py` no da ningún bloque correcto.
 
@@ -103,22 +105,28 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 24:54 | `Bytes: "MOONBUGGY"`, 16384 bytes | Cabecera correcta; datos sin checksum correcto |
 | 26:25-27:10 | Bloques sin identificar (en uno se lee `frere gustav`) | Sin verificar |
 
+- Clasificador (red neuronal pequeña, dos iteraciones sobre 15:07-27:10): ningún bloque grande con XOR correcto y la longitud anunciada. Descartado.
 - Descartados por poco fiables: los 100 bytes de `TRANSTAPE` (dura 2,9 s y la calidad es 0,60) y la cabecera `Bytes: "2"` de 19:10.
 
 ## Conversiones a tzx (paso 2)
 | Conversión | Toma de origen | Programa y versión | Parámetros | Fichero tzx | Bloques (`tzxlist`) | Observaciones |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 1 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | wav limpio generado con los bloques verificados de Enduro y Cavelon | `prueba1.tzx` (fuera del repo) | 13 bloques | Iguales byte a byte a los decodificados |
+| 2 (prueba) | caraA-toma1 | audio2tape 1.4.3 | el mismo wav, con cola de tono | `prueba2.tzx` (fuera del repo) | 13 bloques, PASS | Iguales byte a byte; sin probar en FUSE |
+| 3 (prueba) | caraA-toma1 | wav2pzx 3.0 + tapeconv | el mismo wav, solo Cavelon | `cavelon.tzx` (fuera del repo) | 6 bloques | Checksum PASS en los seis |
 
 ## Pruebas de carga (paso 3)
 | Prueba | tzx | Orden en la cara | Programa (nombre de cabecera) | ¿Carga? | ¿Se ejecuta? | Error o comportamiento | Captura |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 1 (2026-12-01, FUSE 1.10.1, 48K) | `prueba1.tzx` | — | ENDURO | Sí | Sí | Demo y tabla de récords | `enduro1.png` a `enduro4.png` (fuera del repo) |
+| 2 | `prueba1.tzx` tras reset | — | cavelon | No probado | — | La cinta siguió girando durante Enduro y volvió al principio: cargó Enduro otra vez. Hay que pararla al arrancar el juego | — |
+| 3 | `cavelon.tzx` | — | cavelon | Sí | Sí | Menú, instrucciones y partida | `cavelon_menu.png`, `m.png` (fuera del repo) |
 
 ## Reintentos (paso 4)
 | Reintento | Programa | Qué se cambió (wav o tzx) | Resultado | Captura |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Enduro, Cavelon | Decodificación por bloques y wav limpio (`decodifica_cruces.py`) | Los dos completos; cargan y se ejecutan | pruebas 1 y 3 |
+| 2 | Cara B, 15:07-27:10 | Clasificador (red neuronal) | Sin mejora | — |
 
 ## Resultado final por programa
 | Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
