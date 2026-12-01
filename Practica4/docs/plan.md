@@ -46,10 +46,10 @@ Leyenda de estado: Pendiente / En curso / Hecho.
 
 **Tareas.**
 - Protocolo de cuidado de la cinta (`docs/guia-sesion.md`, paso 0) repasado y confirmado antes de cada pasada.
-- Fotos de la etiqueta y la carátula (caras A y B) **antes** de reproducir.
+- Fotos de la etiqueta y la carátula (caras A y B) **antes** de reproducir, en `img/`.
 - Comprobar en los tzx finales si hay bloques turbo y que se conservan (tipos de bloque en `tzxlist`).
 
-**Verificación.** La cinta se devuelve entera; fotos en `capturas/`; `tzxlist` de cada tzx.
+**Verificación.** La cinta se devuelve entera; fotos en `img/`; `tzxlist` de cada tzx.
 
 **Estado.** Pendiente.
 

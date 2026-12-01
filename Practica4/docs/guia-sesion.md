@@ -15,6 +15,12 @@ Carpeta de trabajo en Windows: `C:\Users\imadx\sl-p4\` (`grabaciones\`, `captura
    - Al darle a PLAY con la cinta, **vigila los primeros segundos**: si arrastra, chirría o se enreda → **STOP**.
    - Nada de avanzar/rebobinar sin motivo. Al final de cada cara, STOP.
 
+**Avisos del Thomson TM 2000:**
+- **No pulsar nunca RECORD** (último botón, al lado de PLAY; «one touch recording»): puede borrar la cinta.
+- **BASS** (botón rojo) siempre en **OFF**. Selector **FUNCTION**: **TAPE / RADIO OFF** para la cinta; FM solo para probar sin cinta.
+- Guiarse por el texto de los botones: ◁◁ es F.FWD y ▷▷ es REWIND.
+- El aparato dice «do not open»: no se abre; la limpieza se hace por la puerta de la casete.
+
 ## 1. Windows: preparar la entrada de sonido (una sola vez, 5 min)
 
 1. Conecta el cable: **salida de auriculares (EAR/PHONES) del reproductor → conector de auriculares del portátil**.
@@ -41,8 +47,8 @@ Carpeta de trabajo en Windows: `C:\Users\imadx\sl-p4\` (`grabaciones\`, `captura
 3. **Prueba de nivel** (solo 10-15 s, para no gastar pasadas):
    - Rebobina la cara A al principio si no lo está.
    - Pulsa **Grabar** en Audacity, luego **PLAY** en el reproductor. Se oirá/verá el tono continuo (el «piiii» de la cabecera).
-   - Mira el medidor de grabación: los picos deben quedar entre **-6 y -3 dB**, nunca tocando 0 (rojo = satura).
-   - Ajusta **el volumen del reproductor** primero (y el nivel del micro en Windows si hace falta). Si el reproductor tiene **tono**, ponlo hacia **agudos** (nota 4 del guion: el sonido «bueno» de carga es nítido).
+   - Mira el medidor de grabación: los picos deben quedar entre **-20 y -16 dB**, con el micro de Windows a **10** (con el Thomson la onda empieza a recortarse con picos de unos -14 dB, aunque el medidor no llegue a rojo).
+   - Ajusta solo **el volumen del reproductor**: el nivel de Windows no evita el recorte. Si el reproductor tiene **tono**, ponlo hacia **agudos** (nota 4 del guion: el sonido «bueno» de carga es nítido).
    - STOP en el reproductor y en Audacity. Exporta esta prueba como `sl-p4\grabaciones\prueba-nivel.wav` y **me avisas**: compruebo nivel, canales y que se ven los tonos.
 4. Rebobina **solo ese tramo** (unos segundos) hasta el principio.
 

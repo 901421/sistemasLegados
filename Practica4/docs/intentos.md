@@ -3,15 +3,107 @@
 Se rellena en cada intento, en el momento. Es la base de los apartados de problemas, resultados y reintentos de la memoria (R16, R20, R21, R23, R24).
 
 ## Material
-- Cinta (lo que pone la etiqueta y la carátula, cara A y B):
-- Reproductor (marca y modelo):
-- Cable y conexión:
-- PC y entrada de sonido:
+- Cinta (lo que pone la etiqueta y la carátula, cara A y B): Shibata C/60 (2 x 30 min). Fotos del 2026-11-30, antes de reproducirla: `img/Cara1.jpeg`, `img/Cara2.jpeg`, `img/Interior.jpeg`.
+  - Cara A: «Green Beret» (rojo), tachón rosa, «12» (rosa); «Goonies», «Enduro Racer», «Aspar GP», «Rambo», «Cadelon» (azul); «Pool» (lápiz). Lectura dudosa: «Goonies» (retocado), «Cadelon» y una palabra sobrescrita junto a «Rambo» (¿Pool?, ¿Robot?).
+  - Cara B: «1942», «Cobra» (parece «Cobro») (azul); «3 -» (lápiz).
+  - Carátula: no lista programas; garantía de Lauson S.A., serie NX227.
+  - Estado inicial: carrete lleno a la izquierda con la cara A hacia arriba (al principio de la cara A o muy cerca); buen aspecto por la ventana.
+- Reproductor (marca y modelo): Thomson TM 2000, «AM/FM portable radio cassette recorder»; etiqueta trasera: Radiocassette Thomson (B), AJ BJ SO012523 MT22 11. Salida: PHONES. El botón BASS (Extra Bass Boost) estaba en ON y se ha puesto en OFF.
+- Protección de la cinta: pestañas antiborrado enteras en las dos esquinas (según Imad); no está protegida contra grabación.
+- Cable y conexión: cable en Y con una clavija de 3 rayas (4 contactos), otra negra de 2 rayas y otra amarilla de 1 raya. Pruebas del 2026-11-30, con la radio y sin cinta:
+  - Prueba 1: la clavija «negra grande» (auriculares y micro, según Imad) en PHONES. Windows activa «Headphone» y la entrada «Headset Microphone» sigue desconectada: no hay entrada utilizable.
+  - Prueba 2: clavija de 3 rayas en el portátil y amarilla en PHONES. Windows activa la entrada «Headset Microphone (Realtek)». Falta comprobar que llega la señal de la radio.
+- PC y entrada de sonido: HP Victus 15-fb0xxx, Realtek Audio; conector combinado de auriculares y micrófono. Micrófono interno: AMD Audio Device.
 
 ## Tomas de audio (paso 1)
 | Toma | Fecha | Cara | Fichero | Audacity (Hz / bits / canales) | Nivel de pico | Ajustes (volumen, tono, balance, limpieza del cabezal) | Observaciones |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| Prueba | 2026-11-30 | A | `PruebaCinta.wav` | 44100 / 16 / 2 | unos -23 dB en la cinta | micro a 10, BASS OFF; alcohol sin constancia | 82,86 s; la señal se corta en 79,3 s. Ver pruebas con cinta |
+| Prueba | 2026-12-01 | A | `pruebaCintaFinal.wav` | 44100 / 16 / 2 | unos -46 dB en la cinta | igual; cabezal limpiado con alcohol isopropílico | 60,15 s; parada por Imad. Demasiado floja |
+| Prueba | 2026-12-01 | A | `PruebaRueda.wav` | 44100 / 16 / 2 | de -29 a -13 dB | rueda del mínimo al máximo | 21,12 s; elección de la rueda |
+| caraA-toma1 | 2026-12-01 | A | `caraA-toma1.wav` | 44100 / 16 / 2 | entre -20 y -32 dB según el programa | segunda media vuelta, un poco menos (recomendada; posición real por confirmar) | 29 min 17 s. Falta el principio de la cara. SHA-256 `4d5ecb4b92f9136dfbc3e5c80e0c6333e7b7490c150b76db12ee1fa1e8f0a729` |
+| caraB-toma1 | 2026-12-01 | B | `caraB-toma1.wav` | 44100 / 16 / 2 | entre -15 y -27 dB según el programa | los de caraA-toma1 (rueda sin mover, según lo pedido) | 29 min 56 s. SHA-256 `5b8ab8c8d7816a46431bd9bc1c03c37552b90d6c690e6f914e20bc9763087429` |
+
+Pruebas de nivel **con la radio, sin cinta** (2026-11-30, `Practica4/grabaciones/`, entrada «Headset Microphone», mejoras de Windows desactivadas en la lectura posterior a la prueba 2). Los dos canales son iguales (mono duplicado).
+
+| Prueba | Fichero | Formato y duración | Pico | Nivel medio (rms) | Muestras > 95 % | Tramos planos (≥ 3 muestras) | Meseta más larga | Resultado |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `grabacion-prueba.wav` | 44100 Hz, 16 bit, 2 canales, 15,46 s | -0,05 dB | -5,2 dB | 11,5 % | 3343 | 112 muestras | Saturada |
+| 2 | `grabacion-prueba2.wav` (micro de Windows al 50 %, +1,5 dB) | 44100 Hz, 16 bit, 2 canales, 17,54 s | -0,05 dB | -3,3 dB | 20,1 % | 7778 | 121 muestras | Saturada |
+
+Causa probable: PHONES da demasiado nivel para la entrada de micro. Las mesetas inclinadas apuntan a un recorte en la entrada, que no se arregla después en Audacity. La posición del volumen del Thomson no consta.
+
+- **Prueba 3** (`grabacion-prueba3.wav`, 17,67 s, micro de Windows a 10 según Imad): pico -10,6 dB, rms -14,2 dB, 0 % de muestras > 95 %, pero la onda sigue recortada: tope negativo casi constante (-0,286 a -0,294), mesetas de hasta 135 muestras y pico menos rms de solo 3,6 dB. El medidor la daba por buena. El recorte es anterior al control de nivel de Windows.
+- **Prueba 4** (`prueba4.wav`, 21,89 s, micro a 10; volumen del Thomson desde el mínimo y subiendo):
+  - 0-6,5 s, volumen al mínimo: rms -71/-73 dB, zumbido débil de 100 Hz. Imad gritó al lado del portátil y no se registra: no se cuela el micro interno.
+  - 9-13 s: picos de -14 a -16 dB, pico menos rms de unos 10 dB: limpio.
+  - Desde 13,5 s (picos de unos -14 dB) empieza el recorte, y desde 16 s la onda está muy aplastada (pico menos rms de 2,4-5 dB).
+  - Conclusión: lo decisivo es el volumen del Thomson. Objetivo para la cinta: picos entre -20 y -16 dB.
+- **Prueba 5**, misma posición de la rueda (según Imad) y micro de Windows distinto:
+  - `prueba5-10.wav` (20,69 s, micro a 10): rms -19,8 dB, picos por medio segundo de -10,5 a -13,4 dB, tope negativo casi fijo en unos -13,6 dB, mesetas de hasta 62 muestras (135 en el último medio segundo). Recortada.
+  - `prueba5-50.wav` (14,25 s, micro a 50): rms -6,9 dB, pico -0,05 dB, mesetas de hasta 41 muestras. Recortada y, además, en el máximo digital.
+  - Conclusión: 50 sube unos 13 dB y no evita el recorte, que depende de la rueda. Se elige micro a 10 y se baja la rueda; nuevo objetivo con la radio, picos entre -22 y -18 dB.
+
+Pruebas **con cinta** (cara A). Decodificación propia, en el scratchpad: se ecualiza la señal con un filtro ajustado sobre ella misma y se busca la secuencia de bits más probable.
+- `PruebaCinta.wav`: cabecera con checksum correcto `Bytes: "G.1"`, 39378 bytes, inicio 25000; en los datos se lee `SELECT KEY`. Dos ajustes distintos discrepan en 30 bits de 98527 (además de los no alineados). La calidad (correlación) baja de 0,89 a 0,83-0,84. Sin bloque grande verificado: está cortada.
+- `pruebaCintaFinal.wav`: cabeceras con checksum correcto `Program: "GREN BERET"` (200 bytes, autoarranque en la línea 1) y `Bytes: "G.1"`. La señal se apaga entre 16,5 y 25 s y los datos del cargador llegan muy débiles.
+- `PruebaRueda.wav`: 0-2 s, -29 dB; 2-10 s, -23,5 dB; 10,5-15 s, -14,7 dB, sin recorte visible pero al límite; desde 15,5 s, recorte con topes fijos (-0,197 / +0,223). Los tramos de 6,4-10 y 11,5-15 s son los de menos discrepancias (7 y 3 de unos 5000).
+
+Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la longitud anunciada por la cabecera. Tiempos dentro del wav.
+
+| Tiempo | Bloque | Resultado |
+|---|---|---|
+| 0:05,8 | Datos de `G.1`, ya empezados | La toma empieza unos 0,7 s dentro del bloque: faltan el cargador `GREN BERET`, la cabecera de `G.1` y el comienzo de sus datos (están en las dos pruebas) |
+| 3:39-4:00 | Bloques sin identificar | Sin checksum correcto |
+| 4:20 | `Program: "RAMBO"`, 34 bytes | Cabecera y datos: checksum correcto |
+| 4:31-4:38 | `Bytes: "TRANSTAPE"`, 75 bytes, inicio 16384 | Cabecera correcta; datos probables (pasa 1 de 3 variantes, no la más votada) |
+| 4:41-8:53 | Bloque de unos 49000 bytes | Sin checksum correcto |
+| 8:55-13:26 | `Program: "GOONIES"`, 34 bytes; último bloque de 253 s | Cabecera correcta; resto sin checksum correcto |
+| 13:27 | `Program: "ENDURO"`, 20 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
+| 13:37 | `Bytes: "  CARGADOR"`, 354 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
+| 13:48 | 9218 bytes sin cabecera | XOR correcto (`analiza_wav.py`) |
+| 14:35-17:55 | Datos de Enduro con cargador propio | Sin resolver |
+| 17:56 | 1538 bytes sin cabecera | XOR correcto (`analiza_wav.py`) |
+| 18:20 | `Program: "Aspar48"`, 296 bytes | Cabecera correcta; datos sin checksum correcto |
+| 18:31 | `Bytes: "t:aspar$"`, 6932 bytes, inicio 30000 | Cabecera correcta; datos sin checksum correcto |
+| 19:21-22:45 | `Bytes: "codasp"`, 36440 bytes, inicio 29096; datos de 198 s | Cabecera correcta; datos sin checksum correcto |
+| 22:46-23:37 | Programa sin identificar (por orden, posible Pool) | Sin verificar |
+| 23:38 | `Program: "cavelon"`, 348 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
+| 23:49 | `Bytes: "scr"`, 6912 bytes | Cabecera correcta; datos **no verificados** (corregido: de 110 variantes pasan 2 distintas, puede ser azar) |
+| 24:43 | `Program: "CAVELON"`, 39482 bytes | Cabecera correcta; datos cortados a los 140 s (unos 27300 de 39484 bytes): hay caídas de señal hacia 27:10-27:49 |
+| 27:50 | `Program: "great"`, 116 bytes | Cabecera y datos: checksum correcto |
+| 28:00 | `Bytes: "great "` + símbolo, 3047 bytes, inicio 32768 | Cabecera y datos: checksum correcto |
+| 28:30 | `Bytes: "escape cm"`, 41472 bytes, inicio 24064 | Cabecera correcta; datos cortados a los 26 s (unos 4700 bytes) porque se acaba la cinta (llegó sola al final, según Imad): no recuperable de esta cara |
+
+- Armónicos del tono guía respecto a la fundamental (2026-12-01; onda cuadrada ideal: 2.º nulo, 3.º -9,5 dB). Cavelon y Great: 2.º de -33 a -35 dB y 3.º de -19 a -22. Aspar, Atic, Scuba, Superman y Moonbuggy: 2.º de -18 a -30 y 3.º de -22 a -27. Cara B, 10:31-14:43: 2.º de -14 a -17 y 3.º de -28 a -32. Rambo, Goonies, Cobra y TRANSTAPE: 2.º de -6 a -13 y 3.º de -19 a -31 (onda muy asimétrica, que un filtro lineal no corrige). Enduro no medido. Corrección: antes se anotó que Cavelon y Great conservan los agudos; solo tienen unos 2-4 dB más que Aspar. La causa (azimut, grabador original o Thomson) no está demostrada.
+- Corrección: una cabecera desplazada un bit conserva el XOR. La primera lectura dio por buenas cabeceras falsas; ahora se exige nombre legible (`herramientas/decodifica_cinta.py`).
+- Sin ruidos raros en la cara A, según Imad.
+- `audio2tape` sobre la cara completa solo da 3 bloques, ninguno válido. Todavía no hay tzx.
+
+Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27:10 solo hay ruido. `analiza_wav.py` no da ningún bloque correcto.
+
+| Tiempo | Bloque | Resultado |
+|---|---|---|
+| 0:12-4:48 | Programa sin identificar (¿1942?), `Bytes: "TRANSTAPE"` de 100 bytes y bloque de 243 s | Solo la cabecera `TRANSTAPE` correcta |
+| 4:48 | `Program: "COBRA"`, 54 bytes | Cabecera y datos: checksum correcto |
+| 5:02 | `Bytes: "TRANSTAPE"`, 75 bytes | Cabecera correcta; datos probables |
+| 5:11 | Bloque de 266 s | Sin checksum correcto |
+| 10:31-14:43 | Programa sin identificar, con un bloque de 215 s | Sin verificar |
+| 14:44 | Dos bloques sin identificar | Sin verificar |
+| 15:07 | `Program: "ATIC"`, 388 bytes | Cabecera y datos: checksum correcto |
+| 15:20 | `Bytes: "ATSP"`, 6912 bytes, inicio 16384 | Cabecera correcta; datos sin checksum correcto |
+| 16:07 | Cabecera sin leer y bloque de 166 s | Sin verificar |
+| 19:01 | Bloques cortos | Nada fiable |
+| 19:30 | `Program: "SCUBA"`, 188 bytes | Cabecera y datos: checksum correcto |
+| 19:42 | `Bytes: "DIVE"`, 7150 bytes | Cabecera correcta; datos sin checksum correcto |
+| 20:26-23:31 | Cabeceras sin leer y bloques de 130 y 35 s | Sin verificar |
+| 23:32 | `Program: "SUPERMAN"` (con códigos de control en el nombre), 490 bytes | Cabecera correcta; datos sin checksum correcto |
+| 24:00 | `Bytes: "SUPER"`, 6912 bytes | Cabecera correcta; datos sin checksum correcto |
+| 24:39 | `Program: "SUPERMAN"`, 1027 bytes | Cabecera correcta; datos sin checksum correcto |
+| 24:54 | `Bytes: "MOONBUGGY"`, 16384 bytes | Cabecera correcta; datos sin checksum correcto |
+| 26:25-27:10 | Bloques sin identificar (en uno se lee `frere gustav`) | Sin verificar |
+
+- Descartados por poco fiables: los 100 bytes de `TRANSTAPE` (dura 2,9 s y la calidad es 0,60) y la cabecera `Bytes: "2"` de 19:10.
 
 ## Conversiones a tzx (paso 2)
 | Conversión | Toma de origen | Programa y versión | Parámetros | Fichero tzx | Bloques (`tzxlist`) | Observaciones |
