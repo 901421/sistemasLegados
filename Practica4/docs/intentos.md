@@ -56,7 +56,7 @@ Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la 
 | 0:05,8 | Datos de `G.1`, ya empezados | La toma empieza unos 0,7 s dentro del bloque: faltan el cargador `GREN BERET`, la cabecera de `G.1` y el comienzo de sus datos (están en las dos pruebas) |
 | 3:39-4:00 | Bloques sin identificar | Sin checksum correcto |
 | 4:20 | `Program: "RAMBO"`, 34 bytes | Cabecera y datos: checksum correcto |
-| 4:31-4:38 | `Bytes: "TRANSTAPE"`, 75 bytes, inicio 16384 | Cabecera correcta; datos probables (pasa 1 de 3 variantes, no la más votada) |
+| 4:31-4:38 | `Bytes: "TRANSTAPE"`, 75 bytes, inicio 16384 | Cabecera y datos: XOR correcto (24 lecturas iguales con cada ecualizador, y mismos 77 bytes que en Cobra). Su código pide 49052 bytes |
 | 4:41-8:53 | Bloque de unos 49000 bytes | Sin checksum correcto |
 | 8:55-13:26 | `Program: "GOONIES"`, 34 bytes; último bloque de 253 s | Cabecera correcta; resto sin checksum correcto |
 | 13:27 | `Program: "ENDURO"`, 20 bytes | Cabecera y datos: checksum correcto (`analiza_wav.py`) |
@@ -88,7 +88,7 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 |---|---|---|
 | 0:12-4:48 | Programa sin identificar (¿1942?), `Bytes: "TRANSTAPE"` de 100 bytes y bloque de 243 s | Solo la cabecera `TRANSTAPE` correcta |
 | 4:48 | `Program: "COBRA"`, 54 bytes | Cabecera y datos: checksum correcto |
-| 5:02 | `Bytes: "TRANSTAPE"`, 75 bytes | Cabecera correcta; datos probables |
+| 5:02 | `Bytes: "TRANSTAPE"`, 75 bytes | Cabecera y datos: XOR correcto (mismos 77 bytes que en Rambo) |
 | 5:11 | Bloque de 266 s | Sin checksum correcto |
 | 10:31-14:43 | Programa sin identificar, con un bloque de 215 s | Sin verificar |
 | 14:44 | Dos bloques sin identificar | Sin verificar |
@@ -127,6 +127,7 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 |---|---|---|---|---|
 | 1 | Enduro, Cavelon | Decodificación por bloques y wav limpio (`decodifica_cruces.py`) | Los dos completos; cargan y se ejecutan | pruebas 1 y 3 |
 | 2 | Cara B, 15:07-27:10 | Clasificador (red neuronal) | Sin mejora | — |
+| 3 | Rambo, Goonies, 1942, Cobra y 10:31-14:43 de la B | Ecualizador no lineal (x, x², x³ y valor absoluto) ajustado por tramos | Controles de Great (118 y 3049 bytes) exactos. Verificado el cargador `TRANSTAPE` de Rambo y Cobra (77 bytes). Ningún bloque grande: Cobra da unos 49050 bytes y Rambo unos 49180, de 49054 esperados según ese cargador | — |
 
 ## Resultado final por programa
 | Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
