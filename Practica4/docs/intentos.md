@@ -24,6 +24,7 @@ Se rellena en cada intento, en el momento. Es la base de los apartados de proble
 | caraA-toma1 | 2026-12-01 | A | `caraA-toma1.wav` | 44100 / 16 / 2 | entre -20 y -32 dB según el programa | segunda media vuelta, un poco menos (recomendada; posición real por confirmar) | 29 min 17 s. Falta el principio de la cara. SHA-256 `4d5ecb4b92f9136dfbc3e5c80e0c6333e7b7490c150b76db12ee1fa1e8f0a729` |
 | caraA-toma2 | 2026-12-02 | A | `CaraA-toma2.wav` | 44100 / 16 / 2 | pico -12,1 dBFS, sin saturar; nivel por minuto igual al de caraA-toma1 (±1,5 dB) | rueda VOLUME a media vuelta y cuarto; cabezal sin limpiar antes de esta toma | 29 min 55 s. Empieza unos 34 s antes que caraA-toma1: incluye el principio de la cara. Velocidad un 0,25 % distinta (unos 4 s en 28 min). SHA-256 `fa351b09a57a63a11d903cd2fe44dabe4bea18e261e735cf40e25adb8c1c63e7` |
 | caraB-toma1 | 2026-12-01 | B | `caraB-toma1.wav` | 44100 / 16 / 2 | entre -15 y -27 dB según el programa | los de caraA-toma1 (rueda sin mover, según lo pedido) | 29 min 56 s. SHA-256 `5b8ab8c8d7816a46431bd9bc1c03c37552b90d6c690e6f914e20bc9763087429` |
+| caraB-toma2 | 2026-12-02 | B | `caraB-toma2.wav` | 44100 / 16 / 2 | sin analizar | rueda VOLUME a media vuelta y cuarto; cabezal sin limpiar (según Imad) | 29 min 55 s. Grabada por Imad fuera de la sesión de análisis. Se analiza después de la cara A. SHA-256 `f264165a147ccc8db328a3091c639b86c138a5f2e8c91e7b3cf9874ed748a20f` |
 
 Pruebas de nivel **con la radio, sin cinta** (2026-11-30, `Practica4/grabaciones/`, entrada «Headset Microphone», mejoras de Windows desactivadas en la lectura posterior a la prueba 2). Los dos canales son iguales (mono duplicado).
 
@@ -96,7 +97,7 @@ Análisis de `CaraA-toma2.wav` (2026-12-02), comparado con `caraA-toma1.wav` con
 | 28:27-29:14 (Great Escape) | 5 bloques con XOR correcto; `escape cm` cortado a unos 4746 bytes | Igual. **El corte cae en el mismo punto en las dos tomas: está en la cinta, no en la grabación** |
 
 - Conclusión: la toma 2 **no es mejor** en conjunto. Iguala a la toma 1 donde ya salía bien, es peor en Rambo y Goonies y solo aporta el principio de la cara, que aún no se decodifica.
-- Pendiente: comprobar byte a byte que los 18 bloques buenos coinciden en las dos tomas.
+- Comprobado (2026-12-02): los 18 bloques buenos (Enduro 7, Cavelon 6, Great 5) son **idénticos byte a byte** en las dos tomas, y los 13 de Enduro y Cavelon son los mismos que hay en `tzx/caraA.tzx`.
 - Resultados y scripts del análisis, fuera del repo, en `~/sl-p4-trabajo/2026-12-02/` (`cinta_t1.log`, `cinta_t2.log`, `cruces_t2.log`, `analiza_t2.txt`, `al.py` para alinear las tomas por la envolvente).
 
 Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27:10 solo hay ruido. `analiza_wav.py` no da ningún bloque correcto.
@@ -164,6 +165,7 @@ Pruebas 6 a 13: FUSE 1.10.1, 48K; capturas fuera del repo, en `sl-p4\pruebas\`. 
 | 4 | Cobra | Mismas lecturas del reintento 3, cortando la cola de ruido a 49054 bytes | XOR 0 sin cambiar bits; lectura lineal (6 de 8 votos) y no lineal (8 de 8) idénticas. En 0xFFF4 hay `JP A67C` y en 0xFFFF un `18` (interrupciones IM2). Carga y se ejecuta | prueba 4 |
 | 5 | Rambo | Reconstrucción de cuatro zonas (ver abajo) | XOR 0. Carga y se ejecuta; no es una lectura directa | prueba 5 |
 | 6 | ¿1942? (cara B, 0:45) y Goonies | Modelo de bits a onda; en ¿1942?, con seguimiento de la velocidad de la cinta | Ninguno recuperado (ver abajo) | — |
+| 7 | Goonies, Aspar y Rambo (cara A) | Combinación de las dos tomas de la cara A, bit a bit, y modelo de onda con las dos tomas (ver abajo) | `Aspar48` leído; `t:aspar$` reconstruido con XOR 0; Rambo respaldado en 3 de 4 zonas; Goonies y `codasp` no | — |
 
 Reconstrucción de Rambo (reintento 5). El final se reconoce (`F5 3E 01 32 55 FF F1 FB C9 00 00 18` desde 0xFFF4) y sobraban 11 bits en la lectura usada. Donde la señal se debilita, un bit 1 se leía como dos ceros. Modelo de bits a onda, ajustado con la señal limpia de alrededor:
 
@@ -181,6 +183,22 @@ Reintento 6:
 - **¿1942?** Cargador `TRANSTAPE` verificado (102 bytes, XOR 0, primeros 76 bytes iguales a los de Cobra y Rambo): pide 49054 bytes. Resueltas las lecturas dudosas de 31576, 37232 y 48951. Al encajar 48951 sobra un bit antes de 48805; el modelo no señala dónde. Las ristras de 40 o más ceros (738) tienen el número exacto. Hipótesis de 48374 (`E5` por `EA`, según el dibujo): XOR 142, no confirmada y sin apoyo de la onda. Los peores ajustes están en 7064 y 7176-7224 (muy poca señal). Una lectura daba XOR 0 con el final desplazado un bit: descartada.
 - **Goonies.** Principio y final compatibles con 49054 bytes, con el cargador sin verificar. Corte de unos 30 bits en torno a 32777: los mejores candidatos empatan (resto de 0,1877 a 0,1883). No se rellena. Sin repaso completo del bloque.
 - `herramientas/reconstruye_bloque.py` reproduce byte a byte los bloques de Cobra (lectura directa) y Rambo (tres zonas automáticas y la corrección manual declarada de 43593).
+
+Reintento 7 (2026-12-02): **combinación de las dos tomas de la cara A** (`caraA-toma1.wav` y `CaraA-toma2.wav`), propuesta por Imad.
+- Método: cada bloque se lee en las dos tomas con los ecualizadores lineal y no lineal de `reconstruye_bloque.py`; salen 8 lecturas por toma, cada bit con su calidad. Las dos lecturas se recorren a la vez: donde coinciden se copian; donde difieren, se busca el menor desplazamiento con el que vuelven a coincidir 64 bits seguidos (16 en el final de `codasp`). En cada zona distinta se elige la toma con más señal. Donde las dos son débiles, el modelo de bits a onda se ajusta en cada toma por separado y se puntúa cada candidato con **las dos ondas a la vez**.
+- Criterio: una zona solo se da por resuelta si el mismo candidato gana en las dos tomas con margen. El XOR no elige: solo confirma al final, porque acierta por azar 1 de cada 256 veces.
+- Límites: con dos tomas no hay mayoría; si las dos fallan en el mismo sitio, el defecto está en la cinta. Mezclar bits de dos tomas dentro de un bloque va más allá de B4 (pregunta 4 de `docs/consulta-profesor.md`).
+- Errores propios corregidos durante el análisis (los resultados de abajo son los de después de corregir): el tono de la toma 2 se buscaba con un detector que no ve los de Rambo y Goonies (tomaba el de Enduro); en Goonies, la onda de la toma 1 se reconstruía con otro detector de tono y quedaba desplazada 0,8 s (el modelo encajaba con 0,104); las zonas cercanas al principio del bloque no tenían señal anterior para el ajuste. Ahora el ajuste fuera de la zona tiene que llegar a 0,9 o el cálculo se para.
+
+| Programa | Bloque | Resultado | Detalle |
+|---|---|---|---|
+| Goonies | Datos, 49054 bytes | **No recuperado** | Las dos tomas coinciden salvo en 1-5 zonas. Las de los bytes 7, 20975 y 46078 se resuelven con la toma 2. **El corte de los bytes 32773-32781 está en las dos tomas** (calidad 0,00 y -0,05): defecto de la cinta. Con las dos ondas, los extremos del corte quedan fijados, pero los 10-12 bits centrales no (los 12 mejores, de 0,3423 a 0,3452) y ninguno da XOR 0 |
+| Aspar | `Aspar48`, 298 bytes | **Lectura directa** | Las 8 lecturas no lineales (4 por toma) dan los mismos bytes con XOR 0. El BASIC se lee entero: `CLEAR 29000`, `LOAD "" CODE 30000`, `RANDOMIZE USR 30000`, `LOAD "" CODE`, `RANDOMIZE USR 45588` |
+| Aspar | `t:aspar$`, 6934 bytes | **Reconstruido, XOR 0** | Salían dos versiones con XOR 0 (la B, la A desplazada un bit desde el byte 364). La onda de las dos tomas elige la A en el 359 (0,0517 frente a 0,0892). Zonas 444,6, 4221 y 5287: el mismo candidato gana en las dos tomas. **Zona 494 sin resolver por la onda**: cada toma prefiere su lectura y miden duraciones distintas (18,84 y 18,05 unidades); la versión A lleva la de la toma 2, que es la que da XOR 0. No es una lectura directa |
+| Aspar | `codasp`, 36442 bytes | **No recuperado** | 6 de las 7 zonas con las dos tomas débiles se resuelven por la onda (márgenes del 22-40 %); la de 25093 empata (0,1682 frente a 0,1718). Los últimos unos 110 bytes son débiles en las dos tomas: con ventana de 16 bits se alinean, pero el modelo no encaja ahí (0,75-0,87). Los bytes finales son un juego de caracteres de la P a la U bien formado, así que el final no está desplazado. XOR 208 |
+| Rambo | Datos, 49054 bytes | **El tzx actual queda respaldado** | Las tomas solo difieren en las zonas reconstruidas el 2026-12-01. 45091: las dos leen lo mismo que el tzx. 38311: gana en las dos tomas la secuencia del tzx. 43593: gana en las dos tomas `60 3D B6 AA`, la corrección hecha por el gráfico (margen 1,5 %); con ella el bloque es idéntico al tzx. 23454: tres candidatos en menos del 1 %; el del tzx queda 2.º en las dos tomas, ni confirmado ni desmentido. `tzx/caraA.tzx` no cambia |
+
+- Scripts y resultados, fuera del repo, en `~/sl-p4-trabajo/2026-12-02/`: `comb.py` (lecturas por toma), `merge.py` (juntar tomas), `fill.py` (modelo de onda con dos tomas), `vuelca.py` (bloques OK de cada toma), los `.pkl` de cada programa y los `.log`. Sin pasar a `herramientas/`.
 
 ## Resultado final por programa
 | Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
