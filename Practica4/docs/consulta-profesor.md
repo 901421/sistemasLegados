@@ -21,6 +21,7 @@ No se rellenan los huecos en los que la onda no permite decidir (Goonies).
 | Wav intermedio | «crear un fichero tzx a partir de un fichero wav» | Habría que usar solo lo que saquen los conversores de la grabación original |
 | Reconstrucción y corrección manual | «crear y procesar un wav de mejor calidad» | Rambo pasaría a no recuperado y quedaría como reintento documentado |
 | Juntar tomas (A4) | «un fichero tzx por cada cara» | El tzx de cada cara saldría de una sola toma |
+| Combinar tomas dentro de un bloque | «un fichero tzx por cada cara» | Los bloques que fallan en todas las tomas quedarían como no recuperados o reconstruidos por la onda |
 | Devolución de la cinta (A7) | — | — |
 
 ## Correo
@@ -34,7 +35,7 @@ Soy Imad, NIP 901421, y estoy haciendo la práctica 4 de forma individual. Ya he
 1. Los conversores de la web no sacan algunos bloques de mi grabación, así que los decodifico con programas en Python. Con los bits obtenidos genero un wav limpio, lo paso a tzx con audio2tape y añado marcas de parada entre programas. ¿Es válido, o el tzx tiene que salir directamente del wav grabado?
 2. En un programa (Rambo) hay tres zonas con muy poca señal. Los bits los elige el programa comparando las secuencias posibles con la onda grabada. ¿Puedo entregarlo como recuperado si explico en la memoria que esas zonas están reconstruidas?
 3. En ese mismo programa corregí además a mano 3 bytes de un gráfico, deducidos de las filas vecinas, cuando ya sabía que el checksum fallaba. Con ellos el checksum es correcto y el juego carga. ¿Lo acepta si lo indico, o prefiere que conste como no recuperado?
-4. ¿Puede el tzx de una cara juntar bloques de varias grabaciones de esa cara, indicando de cuál sale cada uno?
+4. ¿Puede el tzx de una cara juntar bloques de varias grabaciones de esa cara, indicando de cuál sale cada uno? ¿Y combinar dos grabaciones dentro de un mismo bloque, tomando en cada zona la lectura más clara y comprobando después el checksum y la carga en FUSE?
 5. ¿Hay que devolver la cinta? Si es así, ¿cuándo y dónde?
 
 Si le resulta útil, le puedo enviar los programas y los wav.

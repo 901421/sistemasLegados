@@ -22,6 +22,7 @@ Se rellena en cada intento, en el momento. Es la base de los apartados de proble
 | Prueba | 2026-12-01 | A | `pruebaCintaFinal.wav` | 44100 / 16 / 2 | unos -46 dB en la cinta | igual; cabezal limpiado con alcohol isopropílico | 60,15 s; parada por Imad. Demasiado floja |
 | Prueba | 2026-12-01 | A | `PruebaRueda.wav` | 44100 / 16 / 2 | de -29 a -13 dB | rueda del mínimo al máximo | 21,12 s; elección de la rueda |
 | caraA-toma1 | 2026-12-01 | A | `caraA-toma1.wav` | 44100 / 16 / 2 | entre -20 y -32 dB según el programa | segunda media vuelta, un poco menos (recomendada; posición real por confirmar) | 29 min 17 s. Falta el principio de la cara. SHA-256 `4d5ecb4b92f9136dfbc3e5c80e0c6333e7b7490c150b76db12ee1fa1e8f0a729` |
+| caraA-toma2 | 2026-12-02 | A | `CaraA-toma2.wav` | 44100 / 16 / 2 | pico -12,1 dBFS, sin saturar; nivel por minuto igual al de caraA-toma1 (±1,5 dB) | rueda VOLUME a media vuelta y cuarto; cabezal sin limpiar antes de esta toma | 29 min 55 s. Empieza unos 34 s antes que caraA-toma1: incluye el principio de la cara. Velocidad un 0,25 % distinta (unos 4 s en 28 min). SHA-256 `fa351b09a57a63a11d903cd2fe44dabe4bea18e261e735cf40e25adb8c1c63e7` |
 | caraB-toma1 | 2026-12-01 | B | `caraB-toma1.wav` | 44100 / 16 / 2 | entre -15 y -27 dB según el programa | los de caraA-toma1 (rueda sin mover, según lo pedido) | 29 min 56 s. SHA-256 `5b8ab8c8d7816a46431bd9bc1c03c37552b90d6c690e6f914e20bc9763087429` |
 
 Pruebas de nivel **con la radio, sin cinta** (2026-11-30, `Practica4/grabaciones/`, entrada «Headset Microphone», mejoras de Windows desactivadas en la lectura posterior a la prueba 2). Los dos canales son iguales (mono duplicado).
@@ -81,6 +82,22 @@ Análisis de `caraA-toma1.wav` (2026-12-01). «Checksum» = XOR correcto con la 
 - `audio2tape` sobre la cara completa solo da 3 bloques, ninguno válido.
 - **`decodifica_cruces.py`** (2026-12-01): cruces por cero bloque a bloque, con filtros por bloque y fusión de pulsos cortos. Da 18 bloques con XOR correcto desde 13:27 (los 7 de Enduro, los 6 de Cavelon y 5 de Great) y ninguno antes; en la cara B, solo la cabecera `Program: "ADASTRA"` (0:12, 19 variantes). Enduro fallaba porque el principio de su tono guía (unos 2 s) llega muy débil y porque el umbral se calculaba para todo el wav.
 - Dos defectos del script corregidos antes de usarlo: no detectaba los tonos guía de Enduro y aceptaba como buenos dos bloques casi todo ceros de la cara B; además exige nombre legible en las cabeceras.
+
+Análisis de `CaraA-toma2.wav` (2026-12-02), comparado con `caraA-toma1.wav` con los mismos programas (`decodifica_cruces.py` y `decodifica_cinta.py`). Tiempos de la toma 2 (la toma 1 va entre 34 y 38 s por detrás).
+
+| Zona | Toma 2 | Comparación con la toma 1 |
+|---|---|---|
+| 0:12-0:36 y bloque grande desde 0:36 (principio de la cara: cargador de Green Beret y `G.1`) | Ningún bloque con XOR correcto con ninguno de los dos programas | Solo está en la toma 2 (y en las pruebas) |
+| 4:13-4:25 | Sin checksum correcto | Igual (3:39-4:00 en la toma 1) |
+| 4:54-9:48 (Rambo y Goonies) | `decodifica_cinta.py` no detecta los tonos guía; `decodifica_cruces.py` los ve pero no los lee | **Peor**: en la toma 1 se leen las cabeceras `RAMBO`, `TRANSTAPE` y `GOONIES` |
+| 14:02-18:33 (Enduro) | Los 7 bloques con XOR correcto (13 a 19 variantes) | Igual |
+| 18:56-20:07 (Aspar) | Cabeceras correctas; datos sin checksum correcto | Igual |
+| 24:16-25:26 (Cavelon) | Los 6 bloques con XOR correcto (33 a 40 variantes) | Igual o algo mejor (27 a 36 variantes en la toma 1) |
+| 28:27-29:14 (Great Escape) | 5 bloques con XOR correcto; `escape cm` cortado a unos 4746 bytes | Igual. **El corte cae en el mismo punto en las dos tomas: está en la cinta, no en la grabación** |
+
+- Conclusión: la toma 2 **no es mejor** en conjunto. Iguala a la toma 1 donde ya salía bien, es peor en Rambo y Goonies y solo aporta el principio de la cara, que aún no se decodifica.
+- Pendiente: comprobar byte a byte que los 18 bloques buenos coinciden en las dos tomas.
+- Resultados y scripts del análisis, fuera del repo, en `~/sl-p4-trabajo/2026-12-02/` (`cinta_t1.log`, `cinta_t2.log`, `cruces_t2.log`, `analiza_t2.txt`, `al.py` para alinear las tomas por la envolvente).
 
 Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27:10 solo hay ruido. `analiza_wav.py` no da ningún bloque correcto.
 
