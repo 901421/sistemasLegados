@@ -280,7 +280,7 @@ Reintento 11 (2026-12-04): **toma 3 de las dos caras**, votando por mayoría (2 
 - **Corrección propia:** el analizador rápido (`analiza_wav.py`) no leía Enduro en la toma 3 y se dijo que empeoraba; `decodifica_cruces.py` lo lee entero e idéntico al tzx.
 - `decodifica_cinta.py` da el `scr` de Cavelon como DEBIL con un bit corrido desde el byte 6, igual en las tres tomas: fallo de ese decodificador, no de la cinta (el del tzx sale de `decodifica_cruces.py`).
 - Conclusión: los tzx no cambian. Los defectos que quedan aparecen en el mismo sitio en las tres tomas: están en la cinta. No se proponen más pasadas.
-- Scripts y resultados en `~/sl-p4-trabajo/2026-12-04/` (`vota3.py`, `vota_g1.py`, `vota_bloque.py`, `cmp_tzx.py`, `cmp_tomas.py`, `*_t3.pkl`, `*.log`, `aspar_pantalla_3tomas.png`).
+- Scripts en `herramientas/`: `lee_bloque.py` (lecturas de un bloque), `junta_tomas.py` (dos o tres tomas), `modelo_onda_tomas.py` y `monta_tzx.py`; comprobados el 2026-12-04 contra los resultados originales (mismas lecturas de Goonies, mismo `t:aspar$` por mayoría, `caraB.tzx` idéntico al montarlo de nuevo). Resultados intermedios fuera del repo, en `~/sl-p4-trabajo/2026-12-04/`.
 
 ## Resultado final por programa
 | Cara | Programa | Según la etiqueta | Recuperado | Tzx y toma de la que sale | Notas |

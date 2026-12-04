@@ -115,7 +115,7 @@ Leyenda de estado: Pendiente / En curso / Hecho.
 - Analizar con el script la zona del bloque que falla: nivel, saturación, desviación de frecuencias, canal con mejor señal.
 - Reintentos primero en software sobre el wav ya grabado: elegir canal, ajustar ganancia o normalizar, filtrar, y probar otros parámetros de `audio2tape` (`-t simple`, `-c`, `-z`, `-k`) ; si aun así falla, valorar un segundo conversor (MakeTZX con Wine).
 - Solo si el wav no da más de sí: limpiar cabezal (protocolo de la cinta) y regrabar ese tramo con otros ajustes.
-- Si un bloque solo sale bien en otra toma, montar el tzx final con los mejores bloques y documentar de qué toma sale cada uno (decisión provisional A4).
+- Si un bloque solo sale bien en otra toma, montar el tzx final con los mejores bloques y documentar de qué toma sale cada uno (A4, resuelta por el profesor el 2026-12-02: permitido si es razonable, demostrable y queda documentado).
 - Cada reintento, con su resultado, en `docs/intentos.md`.
 
 **Verificación.** Tabla de reintentos por programa con su resultado y la nueva prueba de carga en FUSE.

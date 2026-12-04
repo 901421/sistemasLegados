@@ -72,13 +72,12 @@ Notas al pie 3 (teclado del Spectrum) y 4 (reconocer de oído el tono de carga):
 | A1 | R5 | «(nn: número de grupo)» | `SL-P4-901421` (NIP de Imad), por ser entrega individual | — |
 | A2 | R26 | «cómo se han repartido las tareas entre los miembros del grupo» | Apartado «Reparto y dedicación»: trabajo individual (motivo) y horas por tarea; cubre también R27 | — |
 | A3 | R22 | «(incluyendo los ficheros tzx)» | Los dos tzx dentro del zip y, en la memoria, la lista de bloques de cada uno | — |
-| A4 | R2, R16 | «un fichero tzx por cada cara» / «repetir los pasos 1, 2, y 3» | **Provisional**: el tzx final de una cara puede juntar bloques de varias tomas, documentando de qué toma sale cada uno | **Preguntar** |
+| A4 | R2, R16 | «un fichero tzx por cada cara» / «repetir los pasos 1, 2, y 3» | **Resuelta (2026-12-02, respuesta del profesor según Imad):** se puede hacer lo necesario para recuperar los bloques, también juntar bloques y bits de varias tomas o cambiar algún bit, siempre que sea razonable, se pueda demostrar y quede documentado; no vale inventar un bloque entero. Cada tzx documenta de qué toma sale cada bloque (`docs/intentos.md`, «Resultado final por programa») | Respondido |
 | A5 | R7 | «crear un fichero wav» | Los wav no van en el zip: la memoria da sus parámetros y un enlace de Drive a ellos | — |
 | A6 | R8 | «cable minijack-minijack… entrada de sonido/micrófono» | Se usa lo del guion: el portátil tiene conector de auriculares (combinado). Si Windows no lo detecta como entrada, se propone alternativa y se justifica en la memoria | — |
 | A7 | R4, R6 | — | Entrega por correo con enlace de Drive, como en P1-P3. Devolución de la cinta | **Preguntar** |
 
 ## Pendientes de preguntar al profesor
-- A4: si el tzx de una cara puede combinar bloques de varias grabaciones.
 - A7: si hay que devolver la cinta y cuándo.
 
 ## Información técnica del guion (Figura 2, leída sobre la imagen)

@@ -1,6 +1,8 @@
 # Consulta al profesor: recuperación de programas
 
-Sin enviar. El método completo está en `docs/memoria-recuperacion.md`.
+Sin enviar por correo. El método completo está en `docs/memoria-recuperacion.md`.
+
+**Respuesta del profesor (2026-12-02, según Imad):** se puede hacer lo necesario para recuperar los bloques, incluido cambiar algún bit, siempre que sea razonable, se pueda demostrar y quede documentado; no vale inventar un bloque entero. Responde a la pregunta 4 y a A4 (`docs/requisitos.md`). Sigue pendiente la 5 (A7, devolución de la cinta).
 
 ## Qué se ha hecho
 
@@ -20,8 +22,8 @@ No se rellenan los huecos en los que la onda no permite decidir (Goonies).
 |---|---|---|
 | Wav intermedio | «crear un fichero tzx a partir de un fichero wav» | Habría que usar solo lo que saquen los conversores de la grabación original |
 | Reconstrucción y corrección manual | «crear y procesar un wav de mejor calidad» | Rambo pasaría a no recuperado y quedaría como reintento documentado |
-| Juntar tomas (A4) | «un fichero tzx por cada cara» | El tzx de cada cara saldría de una sola toma |
-| Combinar tomas dentro de un bloque | «un fichero tzx por cada cara» | Los bloques que fallan en todas las tomas quedarían como no recuperados o reconstruidos por la onda |
+| Juntar tomas (A4) | «un fichero tzx por cada cara» | **Respondida (2026-12-02): sí, documentando de qué toma sale cada bloque** |
+| Combinar tomas dentro de un bloque | «un fichero tzx por cada cara» | **Respondida (2026-12-02): sí, si es razonable, demostrable y queda documentado** |
 | Devolución de la cinta (A7) | — | — |
 
 ## Correo
