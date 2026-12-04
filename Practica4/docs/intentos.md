@@ -190,6 +190,7 @@ Prueba 24: dentro de `tzx/caraB.tzx` la «inocentada» no se ha cargado en FUSE:
 | 8 | Principio de la cara A: cargador `GREN BERET` y `G.1` | Lectura con el ecualizador de `reconstruye_bloque.py` buscando el inicio real; en `G.1`, las dos tomas alineadas por bits y modelo de onda de las dos tomas en cada zona (ver abajo) | Datos de `GREN BERET` leídos (lectura directa). `G.1` no recuperado: 138 zonas resueltas y 432 dudosas | — |
 | 9 | 1942 (cara B, 0:12-4:48) | Combinación de las dos tomas de la cara B y lectura de los bloques pequeños con el mismo ecualizador (ver abajo) | **Recuperado**: bloque grande por lectura directa en las dos tomas; carga y se juega a velocidad real con la cabecera del BASIC ilegible | pruebas 14 a 19 |
 | 10 | Cara B, 10:31-27:10 | Lectura de todos los bloques en las dos tomas con el ecualizador de `reconstruye_bloque.py`; junta de tomas con `merge.py`; modelo de onda con las dos tomas en Moon Buggy (ver abajo) | **Recuperado**: programa de la «inocentada» (lectura directa). Leídos sin juego completo: cargadores de Atic Atac, Scuba Dive y Superman III y algunos bloques. Moon Buggy: no recuperado (defecto de la cinta en las dos tomas) | prueba 24 |
+| 11 | Toda la cinta (toma 3 de las dos caras) | Votación por mayoría de tres tomas (`vota3.py`, ver abajo) | `t:aspar$` confirmado por mayoría; los bloques de los tzx, idénticos en la toma 3; ningún programa nuevo | — |
 
 Reconstrucción de Rambo (reintento 5). El final se reconoce (`F5 3E 01 32 55 FF F1 FB C9 00 00 18` desde 0xFFF4) y sobraban 11 bits en la lectura usada. Donde la señal se debilita, un bit 1 se leía como dos ceros. Modelo de bits a onda, ajustado con la señal limpia de alrededor:
 
@@ -281,6 +282,22 @@ Reintento 11 (2026-12-04): **toma 3 de las dos caras**, votando por mayoría (2 
 - Scripts y resultados en `~/sl-p4-trabajo/2026-12-04/` (`vota3.py`, `vota_g1.py`, `vota_bloque.py`, `cmp_tzx.py`, `cmp_tomas.py`, `*_t3.pkl`, `*.log`, `aspar_pantalla_3tomas.png`).
 
 ## Resultado final por programa
-| Cara | Programa | Según la carátula | Recuperado | Tzx y toma de la que sale | Notas |
+| Cara | Programa | Según la etiqueta | Recuperado | Tzx y toma de la que sale | Notas |
 |---|---|---|---|---|---|
-| | | | | | |
+| A | Green Beret | «Green Beret» | No | — | BASIC `GREN BERET` leído (toma 2) y cabecera `G.1` (toma 3); `G.1` no: la señal se debilita en la cinta a lo largo del bloque (reintentos 8 y 11, tres tomas). `G.2`, sin analizar |
+| A | Rambo | «Rambo» | **Sí: carga y se juega** (pruebas 5, 9 y 21) | `caraA.tzx` #0-#4; caraA-toma1 | Bloque grande reconstruido en cuatro zonas (reintento 5), respaldado por la toma 2 (reintento 7); el resto, idéntico en las tomas 1 y 3 |
+| A | Goonies | «Goonies» | No | — | Cabecera y BASIC leídos. Corte en los bytes 32773-32781, sin señal en las tres tomas (reintentos 7 y 11) |
+| A | Enduro Racer | «Enduro Racer» | **Sí: carga y se ejecuta** (demo; pruebas 1, 10 y 22) | `caraA.tzx` #5-#11; caraA-toma1 | Los 7 bloques, idénticos en las tres tomas |
+| A | Aspar GP Master | «Aspar GP» | No | — | `Aspar48` (lectura directa) y `t:aspar$` (mayoría de tres tomas, pantalla de carga correcta) recuperados; `codasp` no (reintento 11) |
+| A | ¿Pool? | «Pool» (lápiz) | No | — | Posiblemente el programa sin identificar de 22:46-23:37 (toma 1); cabeceras ilegibles en las tres tomas |
+| A | Cavelon | «Cadelon» | **Sí: carga y se juega** (pruebas 3, 11 y 23) | `caraA.tzx` #12-#17; caraA-toma1 | Los 6 bloques, idénticos en las tres tomas |
+| A | The Great Escape | — | No | — | Cargador y 3 bloques leídos; la cinta se acaba a mitad de `escape cm` (las tres tomas) |
+| B | *Ad Astra* (Gargoyle Games) | — | No (no está) | — | Solo su cabecera y BASIC: resto de otra grabación |
+| B | 1942 | «1942» | **Sí: carga y se juega** (pruebas 14, 17 y 18) | `caraB.tzx` #0-#4; caraB-toma1 y caraB-toma2 | Cabecera del BASIC ilegible en las tres tomas: se carga con `LOAD "" CODE : RANDOMIZE USR 16384` (comentario en el tzx). Bloque grande por lectura directa (reintento 9) |
+| B | Cobra | «Cobra» | **Sí: carga y se juega** (pruebas 4, 12 y 19) | `caraB.tzx` #6-#10; caraB-toma1 | Bloque grande por lectura directa (reintento 4) |
+| B | Atic Atac | — | No | — | BASIC leído; faltan `"0"` y `"2"`; `ATSP` sin mayoría (reintentos 10 y 11) |
+| B | Scuba Dive | — | No | — | BASIC y `"D"` leídos; `DIVE` y `"S"` no |
+| B | Superman III | — | No | — | BASIC recuperado juntando dos tomas; faltan el programa y la pantalla `SUPER` |
+| B | «Inocentada» (programa casero) | — | **Sí: carga y se ejecuta** (prueba 24) | `caraB.tzx` #12-#13; caraB-toma1 y caraB-toma2 | Datos por lectura directa, idénticos en las tres tomas. Probada con un tzx solo de sus bloques; sin probar desde `caraB.tzx` |
+| B | Moon Buggy | — | No | — | Pantalla de carga visible; zonas sin señal y final perdido en las tres tomas |
+| B | Bloques sin identificar de 10:31-14:44 y 26:25-27:10 | — | No | — | Cabeceras ilegibles |
