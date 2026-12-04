@@ -433,7 +433,8 @@ parrafo('Cada tzx se recorrió entero en FUSE como pide el guion: reset, `LOAD "
         '(F8 para seguir la cinta tras cada marca de parada). `caraA.tzx` tiene 18 bloques de datos: Rambo (5), '
         'Enduro (7) y Cavelon (6). `caraB.tzx` tiene un comentario y 11 bloques de datos: 1942 (4), Cobra (5) '
         'y la «inocentada» (2). `tzxlist` da todos los checksums como correctos. La figura 1 muestra los seis '
-        'programas en FUSE; el anexo recoge otras pantallas. En total se hicieron 25 pruebas de carga, primero con '
+        'programas en FUSE; el anexo recoge otras pantallas y la lista de '
+        'bloques de los dos tzx (tablas A1 y A2). En total se hicieron 25 pruebas de carga, primero con '
         'tzx de prueba y carga acelerada y al final con los tzx definitivos a velocidad real.')
 mosaico([[('rambo_partida.png', 'Rambo'), ('enduro_demo.png', 'Enduro Racer'), ('cavelon_partida.png', 'Cavelon')],
          [('1942_partida.png', '1942'), ('cobra_partida.png', 'Cobra'), ('inocentada_inicio.png', '«Inocentada»')]],
@@ -496,7 +497,48 @@ mosaico([[('anexo_rambo_menu.png', 'Rambo: menú'), ('anexo_enduro_creditos.png'
           ('anexo_1942_menu.png', '1942: menú')],
          [('anexo_cobra_menu.png', 'Cobra: menú'), ('anexo_inocentada_texto.png', '«Inocentada»: texto'),
           ('anexo_inocentada_fin.png', '«Inocentada»: final')]],
-        'Figura 3. Otras pantallas de los programas recuperados.')
+        'Figura 3. Otras pantallas de los programas recuperados.', ancho=5)
+
+
+def bloques_tzx(ruta, programas):
+    """Filas de la tabla de bloques de un tzx: nº de bloque (como tzxlist), contenido, bytes y programa."""
+    import struct
+    b = open(os.path.join(RAIZ, 'tzx', ruta), 'rb').read()
+    filas, i, n, prog = [], 10, 0, iter(programas)
+    actual = next(prog)
+    while i < len(b):
+        t = b[i]
+        if t == 0x10:
+            l = struct.unpack('<H', b[i + 3:i + 5])[0]
+            d = b[i + 5:i + 5 + l]
+            if d[0] == 0 and l == 19:
+                tipo = {0: 'Program', 3: 'Bytes'}.get(d[1], 'tipo %d' % d[1])
+                filas.append([str(n), 'Cabecera `%s: "%s"`' % (tipo, d[2:12].decode('latin1').strip()), '19', actual])
+            else:
+                filas.append([str(n), 'Datos', '{:,}'.format(l).replace(',', ' '), actual])
+            i += 5 + l
+        elif t == 0x20:
+            filas.append([str(n), 'Parar la cinta (0x20)', '—', actual])
+            actual = next(prog, actual)
+            i += 3
+        elif t == 0x30:
+            filas.append([str(n), 'Comentario (0x30): forma de carga de 1942', '—', '1942'])
+            i += 2 + b[i + 1]
+        else:
+            raise SystemExit('bloque 0x%02x no previsto en %s' % (t, ruta))
+        n += 1
+    return filas
+
+
+parrafo('Bloques de los dos tzx entregados, en el orden en que los lista `tzxlist`. Todos los bloques de datos son '
+        'estándar (0x10, con 1 s de pausa) y su checksum es correcto. Los bytes incluyen el flag y el checksum.')
+for ruta, programas, num in (('caraA.tzx', ['Rambo', 'Enduro Racer', 'Cavelon'], 1),
+                             ('caraB.tzx', ['1942', 'Cobra', '«Inocentada»'], 2)):
+    t = tabla(['Nº', 'Bloque', 'Bytes', 'Programa'], bloques_tzx(ruta, programas), [1, 8.5, 2, 3.5], tam=8,
+              partir=True)
+    if num == 2:   # la tabla de la cara B empieza en página nueva, sin dejar la cabecera sola
+        t.rows[0].cells[0].paragraphs[0].paragraph_format.page_break_before = True
+    pie('Tabla A%d. Bloques de %s.' % (num, ruta))
 
 # Portada sin número; el anexo sigue la numeración del cuerpo. Las secciones se toman al final:
 # add_section deja siempre la última en el sectPr del cuerpo del documento.
