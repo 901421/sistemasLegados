@@ -12,7 +12,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(RAIZ, 'capturas')
 SALIDA = os.path.join(RAIZ, 'docs', 'memoria-SL-P4-901421.docx')
 AZUL = RGBColor(0x1F, 0x3A, 0x68)
-DRIVE = os.environ.get('DRIVE_WAV', '')   # enlace a la carpeta de Drive con los wav
+DRIVE = 'https://drive.google.com/file/d/1HS0Dvg3dt8Q_wChanI0JiHHtDK_Cc42z/view?usp=sharing'   # zip con los seis wav
 
 doc = Document()
 sec = doc.sections[0]
@@ -247,17 +247,22 @@ parrafo('El objetivo de la práctica es digitalizar una cinta de cassette con pr
         'Antes de reproducirla se fotografiaron la etiqueta y la carátula, que no lista programas.')
 parrafo('Para reproducirla se usó un radiocasete Thomson TM 2000. Su salida de auriculares (PHONES) se conectó '
         'a la entrada de micrófono del conector combinado del portátil (HP Victus, Realtek) con un cable en Y; '
-        'Windows la reconoce como «Headset Microphone». Antes de la tercera toma se limpió el cabezal con alcohol '
-        'isopropílico. Para desgastar la cinta lo menos posible, los reintentos se hicieron primero sobre los wav '
+        'Windows la reconoce como «Headset Microphone». Antes de la primera y de la tercera toma se limpió el '
+        'cabezal con alcohol isopropílico. Para desgastar la cinta lo menos posible, los reintentos se hicieron primero sobre los wav '
         'ya grabados: en total hay tres tomas completas de cada cara, tres pruebas cortas con la cinta y cinco '
         'con la radio para ajustar el nivel.')
+parrafo('Antes del primer paso del guion se añadió un paso 0: ajustar el nivel con la radio FM del propio '
+        'radiocasete, sin poner la cinta. Así se buscó la mejor posición de la rueda de volumen y del micrófono de '
+        'Windows midiendo el recorte en cinco grabaciones cortas, y la cinta solo se reprodujo cuando el nivel ya '
+        'era bueno.')
 parrafo('Cada programa se graba en la cinta como una serie de bloques. Cada bloque empieza con un tono guía de '
         '807 Hz y un pulso de sincronismo, seguidos de los bytes: un bit 0 es un ciclo de unos 2055 Hz y un bit 1, '
         'un ciclo de unos 1024 Hz, el doble de largo (figura 2 del guion). El primer byte (flag) distingue las '
         'cabeceras, de 19 bytes con el nombre, el tipo y la longitud, de los datos; el último es un checksum, el '
         'XOR de todos los anteriores. Los juegos comerciales suelen llevar un cargador en BASIC y uno o varios '
-        'bloques de código, y algunos, como Rambo, Cobra y 1942, usan un cargador propio en código máquina '
-        '(`TRANSTAPE`) que lee un único bloque de 49 054 bytes.')
+        'bloques de código. Algunos, como Rambo, Cobra y 1942, se cargan con un pequeño programa en código '
+        'máquina (`TRANSTAPE`) que lee el juego entero de una vez: un solo bloque de 49 054 bytes, sin cabecera, '
+        'que ocupa unos 4 minutos de cinta. Por eso basta un tramo dañado para que no cargue nada.')
 parrafo('El trabajo siguió los pasos del guion: (1) grabar cada cara en un wav, (2) convertir el wav en tzx, '
         '(3) cargar el tzx en el emulador y (4) repetir con los programas que fallan. Cada toma se analizó primero '
         'con un script propio que mide el nivel, el recorte y la posición de los tonos guía, y lista los bloques '
@@ -277,7 +282,7 @@ tabla(['Tarea', 'Software', 'Configuración'],
         'rápida de bloques con su checksum'],
        ['Decodificación', '`decodifica_cruces.py`, `decodifica_cinta.py`, `reconstruye_bloque.py`, '
         '`lee_bloque.py`, `junta_tomas.py`, `modelo_onda_tomas.py` (propios)', 'Ver apartado 4'],
-       ['wav a tzx', '`audio2tape -r` (fuse-emulator-utils 1.4.3, Linux en WSL)', 'Sobre un wav limpio generado '
+       ['Conversión del wav limpio a tzx', '`audio2tape -r` (fuse-emulator-utils 1.4.3, Linux en WSL)', 'Sobre un wav limpio generado '
         'con los bloques verificados, con 3 s de tono guía al final (cara A y Cobra)'],
        ['Montaje y retoque del tzx', '`marca_paradas.py` y `monta_tzx.py` (propios)', '1 s de pausa tras cada '
         'bloque y «parar la cinta» al final de cada programa. `monta_tzx.py` añade bloques ya leídos sin pasar '
@@ -315,6 +320,8 @@ vineta('**6. La tercera toma de la cara B salió más débil.** Con la rueda a u
 
 # ---------------------------------------------- 4. Recuperación
 doc.add_heading('4. Recuperación de los programas problemáticos', 1)
+parrafo('Aquí, decodificar es leer los bits del wav grabado para generar con ellos un wav limpio; el paso del '
+        'wav limpio a tzx es una conversión, que hace `audio2tape`.')
 parrafo('El guion propone repetir la grabación y la conversión cambiando los parámetros. Se hizo con la rueda '
         'de volumen y la limpieza del cabezal (tres tomas), pero la mejora vino sobre todo de procesar mejor los '
         'wav, con estos pasos:')
@@ -347,7 +354,8 @@ parrafo('Criterio de aceptación: el checksum de los bloques del Spectrum es un 
         'recuperado si sale igual en varias lecturas sin tocar bits o si, reconstruido, el programa carga y se '
         'ejecuta en FUSE. El profesor confirmó que se pueden cambiar bits y juntar tomas si es razonable, '
         'demostrable y queda documentado, pero no inventar bloques. Los tzx se montan con los bloques en el orden '
-        'de la cinta; todos salen de la toma 1 de su cara salvo 1942 y la «inocentada», que combinan las tomas 1 y 2.')
+        'de la cinta; todos salen de la toma 1 de su cara salvo 1942 y la «inocentada» (un programa casero grabado con el '
+        'nombre `SUPERMAN`), que combinan las tomas 1 y 2.')
 parrafo('La tabla 3 resume los once reintentos de recuperación, en el orden en que se hicieron. Cada uno está '
         'detallado, con los comandos y los resultados intermedios, en el registro de la práctica.')
 tabla(['Nº', 'Programas', 'Qué se probó', 'Resultado'],
@@ -366,7 +374,7 @@ tabla(['Nº', 'Programas', 'Qué se probó', 'Resultado'],
         '«Inocentada» recuperada; cargadores de Atic Atac, Scuba Dive y Superman III leídos'],
        ['11', 'Las dos caras', 'Votación por mayoría con las tres tomas', 'Bloques de los tzx idénticos en la '
         'toma 3; `t:aspar$` confirmado; ningún juego nuevo']],
-      [0.8, 3.6, 6.4, 6.2], tam=8.5)
+      [0.8, 3.6, 6.4, 6.2], tam=8.5, partir=True)
 pie('Tabla 3. Reintentos de recuperación.')
 
 # --------------------------------------------- 5. Programas y resultados
@@ -386,21 +394,34 @@ tabla(['Cara', 'Programa', 'Resultado', 'Tipo de error o forma de recuperarlo'],
        ['A', '¿Pool?', 'No recuperado', 'Bloques de 22:46-23:37 (toma 1) con cabeceras ilegibles'],
        ['A', 'Cavelon («Cadelon»)', '**Carga y se juega**', 'Lectura bloque a bloque'],
        ['A', 'The Great Escape', 'No recuperado', 'La cinta se acaba a mitad de `escape cm`'],
+       ['B', 'Ad Astra (resto)', '—', 'Solo su cargador: resto de una grabación anterior'],
        ['B', '1942', '**Carga y se juega**', 'Bloque grande: 8 lecturas de dos tomas idénticas, sin cambiar bits. La cabecera '
         'del BASIC es ilegible: se carga con `LOAD "" CODE : RANDOMIZE USR 16384`'],
        ['B', 'Cobra', '**Carga y se juega**', 'Lectura directa, sin cambiar bits'],
-       ['B', '«Inocentada» (programa casero)', '**Carga y se ejecuta**', 'Lectura directa; texto del 28 de '
-        'diciembre ("QUE SANTO ES")'],
        ['B', 'Atic Atac', 'No recuperado', 'Cargador leído; faltan los bloques `"0"` y `"2"`'],
        ['B', 'Scuba Dive', 'No recuperado', 'Las tomas pierden la sincronía en el byte 37 de `DIVE`'],
-       ['B', 'Superman III', 'No recuperado', 'BASIC recuperado juntando dos tomas; faltan el programa y la '
-        'pantalla'],
+       ['B', 'Superman III', 'No recuperado', 'BASIC (`SUPERMAN`, 490 bytes) recuperado juntando dos tomas; '
+        'faltan el programa y la pantalla `SUPER`'],
+       ['B', '«Inocentada»: programa casero grabado con el nombre `SUPERMAN`', '**Carga y se ejecuta**',
+        'BASIC de 1027 bytes por lectura directa; texto del 28 de diciembre ("QUE SANTO ES"). No es Superman '
+        'III: solo comparte el nombre'],
        ['B', 'Moon Buggy', 'No recuperado', 'Zonas sin señal y final del bloque perdido en las tres tomas'],
-       ['B', 'Ad Astra (resto)', '—', 'Solo su cargador: resto de una grabación anterior'],
        ['B', 'Sin identificar (10:31-14:44 y 26:25-27:10)', 'No recuperado', 'Cabeceras ilegibles']],
-      [1.1, 3.8, 3.0, 9.1], tam=8.5)
-pie('Tabla 4. Programas encontrados en la cinta, en su orden. Los recuperados cargan a velocidad real desde el tzx '
+      [1.1, 3.8, 3.0, 9.1], tam=8.5, partir=True)
+pie('Tabla 4. Programas encontrados en la cinta, en su orden (los bloques sin identificar, al final). Los recuperados cargan a velocidad real desde el tzx '
     'final de su cara.')
+parrafo('De los programas de la etiqueta, los que presumiblemente se grabaron a propósito, se han recuperado 5 '
+        'de 9; de los 7 que no figuran en ella, 1 (tabla 5). De Ad Astra solo queda el cargador, resto de una '
+        'grabación anterior; de los demás no se puede saber si se grabaron a propósito o quedaron de grabaciones '
+        'anteriores, porque sus cabeceras están completas.')
+tabla(['', 'En la etiqueta', 'Recuperados'],
+      [['Cara A', '7 (6 a bolígrafo y «Pool» a lápiz)', '3: Rambo, Enduro Racer, Cavelon'],
+       ['Cara B', '2', '2: 1942, Cobra'],
+       ['**Total**', '**9**', '**5 (5 de los 8 a bolígrafo)**'],
+       ['Fuera de la etiqueta', '7: Great Escape, Ad Astra (resto), Atic Atac, Scuba Dive, Superman III, '
+        '«inocentada», Moon Buggy', '1: la «inocentada»']],
+      [3.2, 8.3, 5.5], tam=8.5)
+pie('Tabla 5. Programas recuperados según figuren o no en la etiqueta.')
 parrafo('Hasta llegar a los tzx finales hubo nueve conversiones. Las seis primeras, de prueba, se hicieron '
         'con wav2pzx y tapeconv y se sustituyeron por el problema 4 del apartado 3. `caraA.tzx` sale de la '
         'conversión 7: `audio2tape -r` sobre el wav limpio de la toma 1 y después `marca_paradas.py`. `caraB.tzx` '
@@ -416,16 +437,16 @@ parrafo('Cada tzx se recorrió entero en FUSE como pide el guion: reset, `LOAD "
         'tzx de prueba y carga acelerada y al final con los tzx definitivos a velocidad real.')
 mosaico([[('rambo_partida.png', 'Rambo'), ('enduro_demo.png', 'Enduro Racer'), ('cavelon_partida.png', 'Cavelon')],
          [('1942_partida.png', '1942'), ('cobra_partida.png', 'Cobra'), ('inocentada_inicio.png', '«Inocentada»')]],
-        'Figura 1. Los seis programas recuperados, cargados a velocidad real en FUSE desde caraA.tzx y caraB.tzx.')
+        'Figura 1. Los seis programas recuperados, cargados a velocidad real en FUSE desde caraA.tzx y caraB.tzx.', ancho=4.6)
 figura(['aspar_pantalla_reconstruida.png'], 'Figura 2. Pantalla de carga de Aspar GP Master dibujada con los bytes '
-       'de t:aspar$ votados con tres tomas. El juego no carga porque falta el bloque codasp.', ancho=5.5)
+       'de t:aspar$ votados con tres tomas. El juego no carga porque falta el bloque codasp.', ancho=4.6)
 
 # --------------------------------------------- 6. Reparto y dedicación
 doc.add_heading('6. Reparto de tareas y dedicación', 1)
 parrafo('La práctica es individual: Paula Melero y Ainhoa Romero la hicieron en la sesión de prácticas mientras '
         'yo estaba en Noruega, así que la he hecho y entregado por mi cuenta. La cinta, el radiocasete y el cable '
-        'son material de la universidad que me prestó el profesor para la práctica. La tabla 5 estima las horas '
-        'de trabajo por tarea, entre el 29 de noviembre y el 4 de diciembre. No cuenta el tiempo de reproducción '
+        'son material de la universidad que me prestó el profesor para la práctica. La tabla 6 recoge las horas '
+        'aproximadas de trabajo por tarea, entre el 28 de noviembre y el 4 de diciembre. No cuenta el tiempo de reproducción '
         'de la cinta (unos 30 minutos por toma y cara), en el que solo había que vigilar el radiocasete.')
 tabla(['Tarea', 'Horas'],
       [['Preparación: lectura del guion, plan e instalación y prueba del software', '3'],
@@ -436,13 +457,13 @@ tabla(['Tarea', 'Horas'],
        ['Capturas y memoria', '3'],
        ['**Total**', '**23,5**']],
       [12, 3])
-pie('Tabla 5. Dedicación estimada por tarea, en horas.')
+pie('Tabla 6. Dedicación aproximada por tarea, en horas.')
 
 # --------------------------------------------- 7. Ficheros entregados
 doc.add_heading('7. Ficheros entregados', 1)
 vineta('`SL-P4-901421.zip`: esta memoria en PDF y los ficheros `caraA.tzx` y `caraB.tzx`.')
-p = vineta('Grabaciones (seis wav, unos 1,9 GB, que no caben en el zip): 44 100 Hz, 16 bit, estéreo, de unos '
-           '30 min cada una, en ')
+p = vineta('Grabaciones: un zip con las seis tomas en wav (unos 1,9 GB, que no caben en la entrega), de '
+           '44 100 Hz, 16 bit, estéreo y unos 30 min cada una, en ')
 if DRIVE:
     enlace(p, DRIVE)
 else:
@@ -450,6 +471,20 @@ else:
 p.add_run('.')
 vineta('Scripts y registro detallado de cada toma, conversión, prueba y reintento: repositorio de la práctica '
        '(carpetas `herramientas` y `docs`).')
+
+# ------------------------------------------- 8. Uso de herramientas de IA
+doc.add_heading('8. Uso de herramientas de IA', 1)
+parrafo('El uso de IA es libre en la asignatura y la he usado como una herramienta más, igual que Audacity, '
+        'FUSE o los conversores. Las ideas y el enfoque del trabajo son míos: ajustar el nivel antes de tocar la '
+        'cinta, cuándo grabar otra toma, juntar las tomas de una misma cara o votar con tres, y qué hacer con '
+        'cada programa que fallaba. La IA me ha servido para pasar esas ideas a código más deprisa (los scripts '
+        'de análisis, decodificación y combinación de tomas), analizar los wav, manejar FUSE desde scripts en las '
+        'pruebas de carga, extraer los requisitos del guion y redactar borradores de esta memoria, que he '
+        'revisado y corregido. Los resultados los he comprobado yo, en las sesiones y por mi cuenta fuera de '
+        'ellas: ningún bloque se ha dado por bueno sin su checksum y varias lecturas o tomas, y ningún programa '
+        'sin cargarlo a velocidad real en FUSE. La cinta y el radiocasete los he manejado solo yo, y las '
+        'decisiones (qué grabar, qué bloques aceptar y qué cambios de bits documentar) son mías. Los scripts '
+        'solo usan librerías conocidas (numpy, scipy y python-docx) y no copian código de otros proyectos.')
 
 # ------------------------------------------------------------ Anexo
 anexo = doc.add_section(WD_SECTION.NEW_PAGE)
