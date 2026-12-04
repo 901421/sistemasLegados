@@ -168,6 +168,7 @@ Análisis de `caraB-toma1.wav` (2026-12-01), con `decodifica_cinta.py`. Desde 27
 | 22 | el mismo, reset (F5 y confirmación) y `LOAD ""` + F8 | 2 | ENDURO | Sí (unos 290 s), sin pulsar F8 a mitad; la cinta se para sola en la marca | Sí | Pantalla de presentación, tabla de tiempos y `DEMO` en marcha; no jugado con el teclado | `caraA_vreal2_enduro_t25.png`, `_s1.png` a `_s6.png`, `_fin.png`, `_j1.png` a `_j6.png` |
 | 23 | el mismo, reset y `LOAD ""` + F8 | 3 | cavelon | Sí (unos 220 s), sin pulsar F8 a mitad; la cinta se para sola en la marca | Sí | Pantalla de Ocean, menú; con `1` y Enter, instrucciones y comienzo de la partida (marcador y bonus que baja) | `caraA_vreal2_cav_t25.png`, `_s1.png` a `_s10.png`, `_j1.png` a `_j6.png` |
 | 24 (2026-12-02, noche) | `inocentada.tzx` (solo los 2 bloques nuevos, fuera del repo), velocidad real | 1 | SUPERMAN (la «inocentada») | Sí | Sí | «28-DICIEMBRE», pregunta «QUE SANTO ES» (se respondió `a`) y recorre todas las pantallas hasta `RANDOMIZE USR 0` (reinicio), como dice su listado | `inoc_0.png` a `inoc_8.png` |
+| 25 (2026-12-04) | `tzx/caraB.tzx` (SHA-256 `92e70881…`), velocidad real, FUSE en segundo plano | 1 | 1942 con `LOAD "" CODE : RANDOMIZE USR 16384` + F8; reset y `LOAD ""` + F8: COBRA; reset y `LOAD ""` + F8: SUPERMAN (la «inocentada») | Sí, los tres (unos 4 min 1942 y Cobra) | Sí, los tres | Menú y partida de 1942 y de Cobra (marcador 150); la inocentada arranca («28-DICIEMBRE», «QUE SANTO ES»). Cara B recorrida entera desde su tzx final | `caraBfinal_0.png` a `caraBfinal_10.png` |
 
 Pruebas 6 a 13: FUSE 1.10.1, 48K; capturas fuera del repo, en `sl-p4\pruebas\`. Para cargar `caraA.tzx` hay que pulsar F8 (play) cuando la cinta espera: en Enduro tras `CARGADOR` y en Cavelon tras la pantalla de carga. La prueba 7 falla y la 13 no con las mismas opciones: el cambio está en el tzx, aunque no se ha identificado qué lo causaba. Las pruebas 1 a 5 (wav2pzx) solo cargaron con la carga acelerada.
 
@@ -293,11 +294,11 @@ Reintento 11 (2026-12-04): **toma 3 de las dos caras**, votando por mayoría (2 
 | A | Cavelon | «Cadelon» | **Sí: carga y se juega** (pruebas 3, 11 y 23) | `caraA.tzx` #12-#17; caraA-toma1 | Los 6 bloques, idénticos en las tres tomas |
 | A | The Great Escape | — | No | — | Cargador y 3 bloques leídos; la cinta se acaba a mitad de `escape cm` (las tres tomas) |
 | B | *Ad Astra* (Gargoyle Games) | — | No (no está) | — | Solo su cabecera y BASIC: resto de otra grabación |
-| B | 1942 | «1942» | **Sí: carga y se juega** (pruebas 14, 17 y 18) | `caraB.tzx` #0-#4; caraB-toma1 y caraB-toma2 | Cabecera del BASIC ilegible en las tres tomas: se carga con `LOAD "" CODE : RANDOMIZE USR 16384` (comentario en el tzx). Bloque grande por lectura directa (reintento 9) |
-| B | Cobra | «Cobra» | **Sí: carga y se juega** (pruebas 4, 12 y 19) | `caraB.tzx` #6-#10; caraB-toma1 | Bloque grande por lectura directa (reintento 4) |
+| B | 1942 | «1942» | **Sí: carga y se juega** (pruebas 14, 17, 18 y 25) | `caraB.tzx` #0-#4; caraB-toma1 y caraB-toma2 | Cabecera del BASIC ilegible en las tres tomas: se carga con `LOAD "" CODE : RANDOMIZE USR 16384` (comentario en el tzx). Bloque grande por lectura directa (reintento 9) |
+| B | Cobra | «Cobra» | **Sí: carga y se juega** (pruebas 4, 12, 19 y 25) | `caraB.tzx` #6-#10; caraB-toma1 | Bloque grande por lectura directa (reintento 4) |
 | B | Atic Atac | — | No | — | BASIC leído; faltan `"0"` y `"2"`; `ATSP` sin mayoría (reintentos 10 y 11) |
 | B | Scuba Dive | — | No | — | BASIC y `"D"` leídos; `DIVE` y `"S"` no |
 | B | Superman III | — | No | — | BASIC recuperado juntando dos tomas; faltan el programa y la pantalla `SUPER` |
-| B | «Inocentada» (programa casero) | — | **Sí: carga y se ejecuta** (prueba 24) | `caraB.tzx` #12-#13; caraB-toma1 y caraB-toma2 | Datos por lectura directa, idénticos en las tres tomas. Probada con un tzx solo de sus bloques; sin probar desde `caraB.tzx` |
+| B | «Inocentada» (programa casero) | — | **Sí: carga y se ejecuta** (pruebas 24 y 25) | `caraB.tzx` #12-#13; caraB-toma1 y caraB-toma2 | Datos por lectura directa, idénticos en las tres tomas. Carga y se ejecuta desde `caraB.tzx` (prueba 25) |
 | B | Moon Buggy | — | No | — | Pantalla de carga visible; zonas sin señal y final perdido en las tres tomas |
 | B | Bloques sin identificar de 10:31-14:44 y 26:25-27:10 | — | No | — | Cabeceras ilegibles |
