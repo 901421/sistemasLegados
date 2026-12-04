@@ -290,7 +290,7 @@ tabla(['Tarea', 'Software', 'Configuración'],
        ['Comprobación', 'FUSE 1.10.1 (Windows) y `tzxlist`', 'Spectrum 48K, carga a velocidad real: sin '
         'carga acelerada ni atajos (`--no-fastload --no-accelerate-loader --no-detect-loader --no-traps`)']],
       [2.6, 5.2, 9.2])
-pie('Tabla 1. Software de cada tarea. Los scripts propios están en la carpeta herramientas del repositorio.')
+pie('Tabla 1. Software de cada tarea. Los scripts propios están en la carpeta herramientas de la entrega, con un README.')
 parrafo('Se probaron también wav2pzx 3.0 con tapeconv, MakeTZX y Tapir. MakeTZX no llegó a ejecutarse: el '
         'control de aplicaciones de Windows (Smart App Control) lo bloquea, igual que la versión para Windows de '
         'fuse-utils. Tapir es un editor de tzx y no convierte wav. wav2pzx se descartó por el problema 4 del '
@@ -462,7 +462,7 @@ pie('Tabla 6. Dedicación aproximada por tarea, en horas.')
 
 # --------------------------------------------- 7. Ficheros entregados
 doc.add_heading('7. Ficheros entregados', 1)
-vineta('`SL-P4-901421.zip`: esta memoria en PDF y los ficheros `caraA.tzx` y `caraB.tzx`.')
+vineta('`SL-P4-901421.zip`: esta memoria en PDF, los ficheros `caraA.tzx` y `caraB.tzx` y la carpeta `herramientas`.')
 p = vineta('Grabaciones: un zip con las seis tomas en wav (unos 1,9 GB, que no caben en la entrega), de '
            '44 100 Hz, 16 bit, estéreo y unos 30 min cada una, en ')
 if DRIVE:
@@ -470,8 +470,8 @@ if DRIVE:
 else:
     p.add_run('[ENLACE DE DRIVE POR COMPLETAR]')
 p.add_run('.')
-vineta('Scripts y registro detallado de cada toma, conversión, prueba y reintento: repositorio de la práctica '
-       '(carpetas `herramientas` y `docs`).')
+vineta('Scripts propios: carpeta `herramientas` de la entrega, con un README que explica qué hace cada uno y '
+       'cómo se ejecuta.')
 
 # ------------------------------------------- 8. Uso de herramientas de IA
 doc.add_heading('8. Uso de herramientas de IA', 1)
