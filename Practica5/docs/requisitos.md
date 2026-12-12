@@ -1,0 +1,71 @@
+# Práctica 5 — Requisitos
+
+Guion: `Practica_5_2026_2027.pdf` (1 página), sha256 `7d37c948dd063f44ca3d1d3dfb89832f25e6699df050d6e6355b874445259bb9`.
+Markdown de trabajo: `docs/fuente/Practica_5_2026_2027.md` (la Figura 1.a es imagen y no aparece en el markdown; ver el PDF).
+
+## Estructura del guion (orden y nombres exactos)
+
+1. Objetivo
+2. Descripción
+   1. legado1.bin (juego vectorial 3D, Figura 1.a)
+   2. legado2.bin (gestor de *stocks*, Figura 1.b)
+   3. legado3.bin (sin información)
+   4. Canción en euskera para «Text Assist» (SB.txt → mp3)
+3. Documentación
+4. Notas al pie 1 y 2
+
+## Tabla de requisitos
+
+| ID | Apartado | Requisito | Cita | Ubicación | Tipo | Estado | Evidencia |
+|---|---|---|---|---|---|---|---|
+| R1 | Objetivo | Entregar un único fichero `SL-P5-02.zip` (o .rar) | «Fichero a enviar: SL-P5-nn.zip/rar (nn: número de grupo)» | p. 1, Objetivo, viñeta 2 | Explícito | Pendiente | |
+| R2 | Objetivo | Entregar antes del jueves 17-12-2026 | «Fecha límite: Jueves 17 diciembre» | p. 1, Objetivo, viñeta 2 | Explícito | Pendiente | |
+| R3 | Descripción | Poner en marcha las cuatro aplicaciones | «Se desea poner en marcha cuatro aplicaciones» | p. 1, Descripción, párr. 1 | Explícito | Pendiente | |
+| R4 | Descripción | Si una aplicación exige mochila, parchear directamente el ejecutable para saltar la comprobación | «habrá que modificar directamente el fichero ejecutable para evitar dichas comprobaciones de seguridad y conseguir que se ejecute correctamente» | p. 1, Descripción, párr. 1 | Explícito (a qué binario aplica: Ambiguo) | Pendiente | |
+| R5 | Descripción | Identificar arquitectura y sistema de cada binario | «ni tan siquiera se conocen las arquitecturas y sistemas operativos para los que fueron desarrolladas» | p. 1, Descripción, párr. 1 | Implícito | Pendiente | |
+| R6 | 1. legado1.bin | Ejecutar legado1.bin hasta mostrar la pantalla de la Figura 1.a | «La primera aplicación (fichero “legado1.bin”) corresponde a una especie de juego vectorial en 3D» + nota 1 «Una vez se muestren las pantallas indicadas en la Figura 1, objetivo conseguido» | p. 1, punto 1 y nota 1 | Explícito | Pendiente | |
+| R7 | 2. legado2.bin | Ejecutar legado2.bin hasta mostrar el menú de la Figura 1.b | «La segunda aplicación (fichero “legado2.bin”) es un gestor de stocks del que sólo se conoce su menú principal» + nota 1 | p. 1, punto 2 y nota 1 | Explícito | Pendiente | |
+| R8 | 3. legado3.bin | Ejecutar legado3.bin | «De la tercera aplicación (fichero “legado3.bin”) no se dispone de ninguna información» | p. 1, punto 3 | Ambiguo (criterio de éxito) | Pendiente | |
+| R9 | 4. Canción | Hacer que el ordenador cante SB.txt con Text Assist (que no tenemos) | «El objetivo es conseguir que podamos volver a escuchar al ordenador cantar esa canción» | p. 1, punto 4 | Explícito (motor: Ambiguo) | Pendiente | |
+| R10 | 4. Canción | Grabar la canción y obtener un mp3 | «grabarla, y obtener un fichero mp3 de la misma» | p. 1, punto 4 | Explícito | Pendiente | |
+| R11 | 4. Canción | No editar SB.txt | «No se permite editar el fichero que describe la canción» | p. 1, punto 4 | Explícito | Pendiente | |
+| R12 | Documentación | Documento de 4-6 páginas aprox. con el proceso seguido (pasos, problemas) | «Redactar un documento de 4-6 páginas aprox. detallando el proceso seguido para la puesta en marcha de las aplicaciones (pasos dados, principales problemas, etc.)» | p. 1, Documentación | Explícito | Pendiente | |
+| R13 | Documentación | Incluir todos los intentos, también los fallidos | «incluyendo todos los intentos realizados (aunque no hayan llevado a ningún sitio)» | p. 1, Documentación | Explícito | Pendiente | |
+| R14 | Documentación | Información gráfica: diagramas, esquemas, capturas, vídeos | «información gráfica (diagramas, esquemas, capturas de pantalla, vídeos, etc.)» | p. 1, Documentación | Explícito | Pendiente | |
+| R15 | Documentación | Incluir el mp3 de la canción | «y el mp3 obtenido con la canción» | p. 1, Documentación | Explícito | Pendiente | |
+| R16 | Documentación | Describir y referenciar las herramientas usadas | «describir y referenciar las herramientas utilizadas» | p. 1, Documentación | Explícito | Pendiente | |
+| R17 | Documentación | Reparto de trabajo | «reparto de trabajo» | p. 1, Documentación | Explícito | Pendiente | |
+| R18 | Documentación | Tiempo empleado | «tiempo empleado» | p. 1, Documentación | Explícito | Pendiente | |
+| R19 | Documentación | Otra información de interés | «y cualquier otra información que se considere de interés» | p. 1, Documentación | Explícito (opcional) | Pendiente | |
+
+## Restricciones
+
+- **No se puede editar `SB.txt`** (R11). Comprobar el sha256 antes de entregar: `afe04a7d56cc24c81e695c7d2f1ff23eb96d4b525f96e8521b73edc91eba1adb`.
+- La protección por mochila se salta **modificando el ejecutable** (R4), no con otro método.
+- No se fija lenguaje, herramientas ni emuladores.
+
+## Entregables y fechas
+
+- `SL-P5-02.zip` (o .rar), grupo 02, antes del **jueves 17-12-2026**. El guion no dice el medio de envío (en prácticas anteriores fue correo + Drive).
+- Contenido: el documento (4-6 págs.) y el mp3 (R15). El guion no dice si hay que incluir el binario parcheado ni las capturas o vídeos sueltos.
+
+## Ambigüedades (resueltas en la fase 4, 2026-12-12)
+
+| ID | Cita | Decisión |
+|---|---|---|
+| A1 | «De la tercera aplicación (fichero “legado3.bin”) no se dispone de ninguna información» | Llegar al máximo posible: arrancar y jugar si se puede; si no, pantallazo. Si no se logra, documentar todo lo intentado (indicación del profesor). |
+| A2 | «podría ocurrir que alguna de ellas necesitara […] mochilas» | Parchear solo el binario que lo exija; el binario parcheado va en el zip y la memoria lista los bytes cambiados (dirección, antes, después). |
+| A3 | «para la aplicación “Text Assist” […] del que no disponemos» | Text Assist original en Windows emulado con SB16. Otro motor solo si es imposible, documentado y marcado «preguntar al profesor». |
+| A4 | «Se desea poner en marcha cuatro aplicaciones» | La cuarta aplicación es la canción (Text Assist + SB.txt). |
+| A5 | «4-6 páginas aprox.» | Cuerpo de 4-6 páginas + anexo técnico corto. |
+| A6 | «Fichero a enviar: SL-P5-nn.zip/rar» | Zip con memoria PDF, mp3, binario(s) parcheado(s) y vídeos. Envío por correo con enlace de Drive. |
+
+Pendientes de preguntar al profesor: ninguna.
+
+## Primer vistazo a los binarios (solo `file` y `strings`, nada ejecutado)
+
+| Fichero | Tamaño | Qué parece | Pista |
+|---|---|---|---|
+| legado1.bin | 1.474.560 B | Imagen de disquete Macintosh HFS de 1,44 MB, arrancable, volumen «Games #3» | Emulador de Mac 68k (Mini vMac / Basilisk II) |
+| legado2.bin | 7.907 B | ELF 32 bits i386 Linux, enlazado dinámicamente, sin strip | Importa `ioperm`: acceso a puertos, probable mochila en el puerto paralelo (R4) |
+| legado3.bin | 38.025 B | Cabecera `MV - SNA`: snapshot de Amstrad CPC | Texto «COPYRIGHT 1984 A.C.G.» (Ultimate Play the Game) y «Arnold» |
