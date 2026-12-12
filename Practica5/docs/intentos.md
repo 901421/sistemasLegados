@@ -7,7 +7,8 @@ Registro de todos los intentos (también los que no llevan a ningún sitio, R13)
 | Fecha | Persona | Apartado | Tarea | Horas |
 |---|---|---|---|---|
 | 2026-12-12 | Imad | — | Lectura del guion, extracción del material y planificación | 1,5 |
-| 2026-12-12 | Imad | 3 | legado3: identificación del snapshot, emulador, conversión, partida, capturas y vídeos | 5 |
+| 2026-12-12 | Imad | 3 | legado3: identificación del snapshot, emulador, conversión, partida, capturas y vídeos | 3,5 |
+| 2026-12-12 | Imad | 4 | Canción: TextAssist en DOSBox-X (instalación, chip ASP, sonido de Windows, DECtalk, versiones 1.3x y española), grabación y mp3, pruebas de ruido (intentos 1-22) | 8,5 |
 
 ## 1. legado1.bin (Paula)
 
