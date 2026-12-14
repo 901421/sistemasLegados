@@ -9,10 +9,19 @@ Registro de todos los intentos (también los que no llevan a ningún sitio, R13)
 | 2026-12-12 | Imad | — | Lectura del guion, extracción del material y planificación | 1,5 |
 | 2026-12-12 | Imad | 3 | legado3: identificación del snapshot, emulador, conversión, partida, capturas y vídeos | 3,5 |
 | 2026-12-12 | Imad | 4 | Canción: TextAssist en DOSBox-X (instalación, chip ASP, sonido de Windows, DECtalk, versiones 1.3x y española), grabación y mp3, pruebas de ruido (intentos 1-22) | 8,5 |
+| 2026-12-09 | Paula | 1 | legado1: análisis estático, Mini vMac, ROM, System 6.0.8 y ejecución de The Colony | 3,5 |
+| 2026-12-14 | Paula | 1 | legado1: redacción del registro y captura | 1 |
 
 ## 1. legado1.bin (Paula)
 
-_Pendiente de recibir._
+| N.º | Fecha | Qué se intentó | Resultado |
+|---|---|---|---|
+| 1 | 2026-12-09 | Extraer `BinariosDesconocidos.rar` con `unrar` y analizar `legado1.bin` sin ejecutarlo: `file`, `xxd`, `strings` | Imagen Macintosh HFS (arrancable según la cabecera), bloques de 512 bytes, 2874 bloques, volumen «Games #3». Referencias a Mac OS clásico (`System`, `StartUpScreen`, `Desktop DF`) y cadenas del juego 3D **The Colony** (`Colony`, `airlock`, `elevator2`, `teleporter1`). Plataforma: Macintosh con Motorola 68k. |
+| 2 | 2026-12-09 | Instalar el emulador Mini vMac (Macintosh Plus) con `apt` en Ubuntu/Linux Mint de 64 bits | Falla: no está en los repositorios oficiales. |
+| 3 | 2026-12-09 | Descargar el binario oficial de la web de Gryphel (`minivmac-36.04-lx64.bin.tgz`), extraerlo y ejecutarlo | Falla: «Unable to locate ROM image». Mini vMac necesita la ROM del Macintosh (`vMac.ROM`) y no la incluye por licencia. |
+| 4 | 2026-12-09 | Obtener la ROM del Macintosh Plus (128 KB) de Internet Archive (`vmac.rom`) y renombrarla a `vMac.ROM` (Linux distingue mayúsculas) | El emulador arranca y muestra el disquete con «?»: espera un disco de arranque. |
+| 5 | 2026-12-09 | Arrastrar `legado1.bin` sobre la ventana del emulador | No arranca. El volumen contiene el juego, pero no una carpeta de sistema (`System` y `Finder`). |
+| 6 | 2026-12-09 | Arrancar con una imagen de Macintosh System 6.0.8 de Internet Archive (`MacOS_6.0.8_System_Startup.img`), arrastrar después `legado1.bin` y abrir `Colony` | **Funciona.** Se monta «Games #3» y el juego muestra los gráficos vectoriales 3D de la Figura 1.a del guion. |
 
 ## 2. legado2.bin (Ainhoa)
 
