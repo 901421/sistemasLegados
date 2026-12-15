@@ -9,8 +9,10 @@ Registro de todos los intentos (también los que no llevan a ningún sitio, R13)
 | 2026-12-12 | Imad | — | Lectura del guion, extracción del material y planificación | 1,5 |
 | 2026-12-12 | Imad | 3 | legado3: identificación del snapshot, emulador, conversión, partida, capturas y vídeos | 3,5 |
 | 2026-12-12 | Imad | 4 | Canción: TextAssist en DOSBox-X (instalación, chip ASP, sonido de Windows, DECtalk, versiones 1.3x y española), grabación y mp3, pruebas de ruido (intentos 1-22) | 8,5 |
-| 2026-12-09 | Paula | 1 | legado1: análisis estático, Mini vMac, ROM, System 6.0.8 y ejecución de The Colony | 3,5 |
-| 2026-12-14 | Paula | 1 | legado1: redacción del registro y captura | 1 |
+| 2026-12-09 | Paula | 1 | legado1: análisis estático, Mini vMac, ROM, System 6.0.8 y ejecución de The Colony | 2,5 |
+| 2026-12-14 | Paula | 1 | legado1: redacción del registro | 1 |
+| 2026-12-15 | Paula | 1 | legado1: repetición de pruebas con copia, capturas, comprobación de hashes y revisión del registro | 1 |
+| 2026-12-15 | Paula | - | revisión general | 1,5 |
 | 2026-12-14 | Ainhoa | 2 | legado2: extracción, identificación del binario, preparación de WSL, análisis estático y dinámico, diagnóstico mediante strace y GDB y análisis de la estructura ELF | 2,5 |
 | 2026-12-14 | Ainhoa | 2 | legado2: instalación de Ghidra, ingeniería inversa, modificación del código máquina, recuperación de la ejecución, pruebas funcionales y verificación de la integridad del binario | 2 |
 | 2026-12-14 | Ainhoa | 2 | legado2: redacción de la memoria, documentación de los intentos y recopilación de evidencias y capturas | 1 |
@@ -19,12 +21,13 @@ Registro de todos los intentos (también los que no llevan a ningún sitio, R13)
 
 | N.º | Fecha | Qué se intentó | Resultado |
 |---|---|---|---|
-| 1 | 2026-12-09 | Extraer `BinariosDesconocidos.rar` con `unrar` y analizar `legado1.bin` sin ejecutarlo: `file`, `xxd`, `strings` | Imagen Macintosh HFS (arrancable según la cabecera), bloques de 512 bytes, 2874 bloques, volumen «Games #3». Referencias a Mac OS clásico (`System`, `StartUpScreen`, `Desktop DF`) y cadenas del juego 3D **The Colony** (`Colony`, `airlock`, `elevator2`, `teleporter1`). Plataforma: Macintosh con Motorola 68k. |
-| 2 | 2026-12-09 | Instalar el emulador Mini vMac (Macintosh Plus) con `apt` en Ubuntu/Linux Mint de 64 bits | Falla: no está en los repositorios oficiales. |
-| 3 | 2026-12-09 | Descargar el binario oficial de la web de Gryphel (`minivmac-36.04-lx64.bin.tgz`), extraerlo y ejecutarlo | Falla: «Unable to locate ROM image». Mini vMac necesita la ROM del Macintosh (`vMac.ROM`) y no la incluye por licencia. |
-| 4 | 2026-12-09 | Obtener la ROM del Macintosh Plus (128 KB) de Internet Archive (`vmac.rom`) y renombrarla a `vMac.ROM` (Linux distingue mayúsculas) | El emulador arranca y muestra el disquete con «?»: espera un disco de arranque. |
-| 5 | 2026-12-09 | Arrastrar `legado1.bin` sobre la ventana del emulador | No arranca. El volumen contiene el juego, pero no una carpeta de sistema (`System` y `Finder`). |
-| 6 | 2026-12-09 | Arrancar con una imagen de Macintosh System 6.0.8 de Internet Archive (`MacOS_6.0.8_System_Startup.img`), arrastrar después `legado1.bin` y abrir `Colony` | **Funciona.** Se monta «Games #3» y el juego muestra los gráficos vectoriales 3D de la Figura 1.a del guion. |
+| 1 | 2026-12-09 | Extraer `BinariosDesconocidos.rar` con `unrar` y analizar `legado1.bin` sin ejecutarlo: `file`, `xxd`, `strings` | Imagen Macintosh HFS (arrancable según la cabecera), bloques de 512 bytes, 2874 bloques, volumen «Games #3». Referencias a Mac OS clásico (`StartUpScreen`, `Desktop DF`) y al juego 3D **The Colony** (`Colony`, `airlock`, `elevator2`). Plataforma: Macintosh con Motorola 68k (`capturas/legado1/i1-file-strings.png`). |
+| 2 | 2026-12-09 | Instalar Mini vMac (Macintosh Plus) con `apt` en Ubuntu/Linux Mint de 64 bits | Falla: no está en los repositorios oficiales. |
+| 3 | 2026-12-09 | Descargar el binario oficial de Gryphel (`minivmac-36.04-lx64.bin.tgz`), extraerlo y ejecutarlo | Falla: «Unable to locate ROM image» (`i3-error-rom.png`). Mini vMac necesita `vMac.ROM` y no la incluye por licencia. |
+| 4 | 2026-12-09 | Obtener la ROM del Macintosh Plus (128 KB) de Internet Archive (`vmac.rom`, en https://archive.org/details/mini-v-mac-v-1.3.0) y renombrarla a `vMac.ROM` | El emulador arranca y muestra el disquete con «?»: espera un disco de arranque (`i4-disquete-interrogante.png`). |
+| 5 | 2026-12-09 | Arrastrar `legado1.bin` sobre la ventana | No arranca: contiene el juego, pero no una carpeta de sistema (`System`, `Finder`) (`i5-sin-sistema.png`). |
+| 6 | 2026-12-09 | Arrancar con `MacOS_6.0.8_System_Startup.img` (Internet Archive, https://archive.org/details/mac_MacOS_6.0.8), arrastrar después `legado1.bin` y abrir `Colony` | **Funciona.** Se monta «Games #3» (`i6-escritorio-games3.png`) y el juego muestra los gráficos vectoriales 3D de la Figura 1.a (`i6-the-colony.png`). |
+| 7 | 2026-12-15 | Comprobar la integridad: repetir las pruebas sobre una copia (`legado1-copia.bin`) y comparar `sha256sum` | El día 9 se montó el original sin copia y Mini vMac lo modificó. Restaurado desde el `.rar`: sha256 `634ba956…5094`. La copia usada ya difiere (`49887f53…f3c`): el emulador escribe en lo que monta. |
 
 ## 2. legado2.bin (Ainhoa)
 
