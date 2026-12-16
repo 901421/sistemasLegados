@@ -24,7 +24,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R5, R6 (R4 si tuviera protección).
 - **Tareas:** Paula: emulador de Mac 68k, arranque del disquete «Games #3», localizar el juego. Imad recoge capturas, intentos y horas.
 - **Verificación:** captura que coincide con la Figura 1.a (comprobada por Imad al recibirla).
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-16). Hecho por Paula; verificado por Imad: capturas `i6-*` y hash del original.
 
 ### 2. legado2.bin — **a cargo de Ainhoa**
 
