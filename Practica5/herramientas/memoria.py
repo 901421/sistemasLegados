@@ -397,28 +397,37 @@ pie('Tabla 3. Herramientas y dónde obtenerlas.')
 doc.add_heading('7. Reparto de trabajo y tiempo empleado', 1)
 parrafo('Cada miembro se encargó de un binario: Paula de `legado1.bin`, Ainhoa de `legado2.bin` e Imad de '
         '`legado3.bin`. La canción era para quien acabara antes; la hizo Imad, y Ainhoa probó después una vía '
-        'alternativa. Imad reunió el material, comprobó las capturas de todas contra la figura 1 y montó la '
-        'memoria. Horas aproximadas por persona en la tabla 4.')
-tabla(['Persona', 'Tarea', 'Horas'],
-      [['Imad', 'Guion y planificación', '1,5'],
-       ['Imad', 'legado3: análisis, emulador, conversión, partida y vídeos', '3,5'],
-       ['Imad', 'Canción: TextAssist, grabación y mp3 (intentos 1-22)', '8,5'],
-       ['Imad', 'Revisión general del material del grupo y memoria', '1,5'],
-       ['Paula', 'legado1: análisis, emulador, ejecución, capturas, vídeo y registro', '4,5'],
-       ['Paula', 'Revisión general', '1,5'],
-       ['Ainhoa', 'legado2: análisis, diagnóstico, Ghidra, parche, pruebas, vídeo y registro', '6'],
-       ['Ainhoa', 'Canción: vía alternativa en Windows (intentos 23-30)', '4'],
-       ['**Total**', '', '**31**']],
-      [2.2, 11.3, 2])
-pie('Tabla 4. Tiempo empleado, en horas.')
+        'alternativa. Paula y Ainhoa redactaron las secciones de sus binarios; Imad reunió el material, comprobó '
+        'las capturas contra la figura 1 y montó la memoria. La tabla 4 recoge las horas aproximadas de cada persona por apartado.')
+t = tabla(['Tarea', 'Imad', 'Paula', 'Ainhoa', 'Total'],
+          [['Guion y planificación', '0,5', '0,5', '0,5', '1,5'],
+           ['1. legado1.bin', '—', '4,5', '—', '4,5'],
+           ['2. legado2.bin', '—', '—', '6', '6'],
+           ['3. legado3.bin', '3,5', '—', '—', '3,5'],
+           ['4. Canción', '9,5', '—', '4', '13,5'],
+           ['Revisión general', '1,5', '1,5', '—', '3'],
+           ['Redacción de la memoria', '2,5', '2', '2', '6,5'],
+           ['**Total**', '**17,5**', '**8,5**', '**12,5**', '**38,5**']],
+          [6.5, 2.2, 2.2, 2.2, 2.2])
+for fila in t.rows:   # números centrados; columna y fila de total en negrita y sombreadas
+    for k, c in enumerate(fila.cells):
+        if k:
+            c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        if k == 4 and fila is not t.rows[0]:
+            for r in c.paragraphs[0].runs:
+                r.bold = True
+for c in t.rows[-1].cells:
+    sombrear(c, 'EDF1F9')
+pie('Tabla 4. Tiempo empleado, en horas. Cada apartado incluye análisis, emulador, pruebas, capturas, vídeo y '
+    'registro de intentos.')
 
 # --------------------------------------------- 8. Ficheros entregados
 doc.add_heading('8. Ficheros entregados', 1)
 parrafo('`SL-P5-02.zip` contiene:')
 vineta('`memoria-SL-P5-02.pdf`: este documento.')
 vineta('`cancion-euskera.mp3`: la canción de `SB.txt` cantada por TextAssist.')
-vineta('`legado2-modificado.bin`: el ejecutable de legado2 con el parche de la tabla 2.')
-vineta('Vídeos: `ejecucion-legado1.mp4` (The Colony, 61 s), `ejecucion-legado2.mp4` (Stocks, 27 s), '
+vineta('`parches/legado2-modificado.bin`: el ejecutable de legado2 con el parche de la tabla 2.')
+vineta('`videos/`: `ejecucion-legado1.mp4` (The Colony, 61 s), `ejecucion-legado2.mp4` (Stocks, 27 s), '
        '`legado3-knight-lore.mp4` (60 s) y `legado3-knight-lore-recorrido.mp4` (146 s).')
 
 # ------------------------------------------------------------ Anexo A
@@ -478,7 +487,7 @@ mosaico([[('legado3/i2-caprice32-sin-juego.png', 'legado3: snapshot original rec
           ('cancion/i15-espectro-sb-txt-habla.png', 'Canción: TextAssist inglés habla')],
          [('cancion/i20-espectro-mezclador-44k-ruido.png', 'Canción: mezclador a 44,1 kHz'),
           ('cancion/i20-espectro-mezclador-11k.png', 'Canción: mezclador a 11 025 Hz'),
-          ('cancion-ainhoa/01-windows31-iniciado.png', 'Canción: vía alternativa de Ainhoa')]],
+          ('cancion/ainhoa-01-windows31-iniciado.png', 'Canción: vía alternativa de Ainhoa')]],
         'Figura B3. Pasos intermedios de legado3 y de la canción.', ancho=5.3)
 
 # Portada sin número; los anexos siguen la numeración del cuerpo.
