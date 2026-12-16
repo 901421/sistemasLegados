@@ -17,6 +17,7 @@ Registro de todos los intentos (también los que no llevan a ningún sitio, R13)
 | 2026-12-14 | Ainhoa | 2 | legado2: instalación de Ghidra, ingeniería inversa, modificación del código máquina, recuperación de la ejecución, pruebas funcionales y verificación de la integridad del binario | 2 |
 | 2026-12-14 | Ainhoa | 2 | legado2: redacción de la memoria, documentación de los intentos y recopilación de evidencias y capturas | 1 |
 | 2026-12-16 | Ainhoa | 2 | legado2: redacción de la memoria, documentación de los intentos y grabación ejecución legado2 | 0,5 |
+| 2026-12-16 | Imad | — | Revisión general del material del grupo y memoria | 1,5 |
 | 2026-12-14 | Ainhoa | 4 | Canción: revisión de los intentos previos, análisis de SB.txt, evaluación del MP3 obtenido, espectrogramas, silencios y posibles mejoras (intentos 23-24) | 1 |
 | 2026-12-15 | Ainhoa | 4 | Canción: preparación de un entorno alternativo mediante DOSBox-X nativo en Windows y búsqueda de software legado compatible (intentos 25-26) | 0,75 |
 | 2026-12-15 | Ainhoa | 4 | Canción: intentos de instalación y configuración de Windows 3.1 y TextAssist (intento 27) | 0,75 |
