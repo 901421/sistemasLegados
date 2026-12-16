@@ -44,7 +44,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
   3. Cargar el snapshot, capturas y vídeo; jugar y llegar lo más lejos posible (B1).
   4. Si no carga: intentos alternativos, todos documentados.
 - **Verificación:** capturas y vídeo del juego en marcha respondiendo al teclado; registro en `docs/intentos.md`.
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-12): Knight Lore en Caprice32, partida jugada (R8).
 
 ### 4. Canción para «Text Assist» — **la primera que termine**
 
@@ -52,7 +52,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R9, R10, R11.
 - **Tareas:** al cerrar el apartado 3, preguntar a Imad si alguien la ha hecho. Si no: Windows antiguo emulado + controlador SB16 + Text Assist original (B3); reproducir `SB.txt` sin tocarlo; grabar y convertir a mp3.
 - **Verificación:** sha256 de `SB.txt` igual al original; mp3 que se escucha completo; `ffprobe` del mp3.
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-12): TextAssist en español canta `SB.txt`; mp3 en `cancion/` (R9-R11).
 
 ## Documentación
 
