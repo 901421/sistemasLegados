@@ -32,7 +32,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R4, R5, R7.
 - **Tareas:** Ainhoa: ejecutar en Linux i386, localizar la comprobación de la mochila (`ioperm`/puerto paralelo) y parchear el ejecutable. Imad recoge binario parcheado, bytes cambiados, capturas, intentos y horas.
 - **Verificación:** captura con el menú `*** STOCKS ****`; `cmp -l` original vs. parcheado.
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-16). Hecho por Ainhoa; verificado por Imad: `cmp -l`, `objdump`, capturas y vídeo.
 
 ### 3. legado3.bin — **Imad**
 
