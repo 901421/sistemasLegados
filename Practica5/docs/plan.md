@@ -8,7 +8,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R1, R2.
 - **Tareas:** carpeta `entrega/` con el contenido decidido (B6) y el zip; subirlo a Drive; correo al profesor (lo envía Imad).
 - **Verificación:** `unzip -l` del zip; enlace de Drive abierto en modo incógnito; fecha del correo.
-- **Estado:** Pendiente.
+- **Estado:** En curso: falta montar el zip y enviarlo (R1, R2).
 
 ## Descripción
 
@@ -16,7 +16,7 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R3, R4, R5.
 - **Tareas:** identificar arquitectura/SO de cada binario (R5); detectar y parchear la mochila donde la haya (R4).
 - **Verificación:** la de cada punto 1-4.
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-16): R3, R4 y R5 comprobados en `/verificar`.
 
 ### 1. legado1.bin — **a cargo de Paula**
 
@@ -60,4 +60,4 @@ Calcado al guion: mismos apartados, mismo orden, mismos nombres.
 - **Requisitos:** R12-R19, R15.
 - **Tareas:** recoger el material de las tres; redactar (Imad) memoria única con una sección por aplicación + anexo técnico; pasar `/verificar` antes de entregar.
 - **Verificación:** número de páginas del PDF; checklist R12-R19 con la sección donde se cumple cada uno.
-- **Estado:** Pendiente.
+- **Estado:** Cumplido (2026-12-16): `docs/memoria-SL-P5-02.pdf`, R12-R19 comprobados en `/verificar`.

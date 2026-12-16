@@ -269,7 +269,7 @@ parrafo('`file` identifica el fichero como «Macintosh HFS data (bootable)», co
         'volumen «Games #3». En `strings` aparecen recursos del Mac OS clásico (`StartUpScreen`, `Desktop DF`) y '
         'nombres del juego vectorial 3D **The Colony** (`Colony`, `airlock`, `elevator2`, `teleporter1`), así que '
         'hacía falta un emulador de Macintosh con procesador 68000. Se eligió **Mini vMac** (Macintosh Plus).')
-vineta('Mini vMac no está en los repositorios de Ubuntu ni de Linux Mint: se descargó el binario oficial '
+vineta('Mini vMac no está en los repositorios de Ubuntu ni de Linux Mint, así que se descargó el binario oficial '
        '`minivmac-36.04-lx64.bin.tgz` de Gryphel.')
 vineta('Al arrancar pide la ROM del Macintosh Plus («Unable to locate ROM image»), que no se distribuye con el '
        'emulador. Se obtuvo la ROM de 128 KB de Internet Archive y se renombró a `vMac.ROM`.')
@@ -321,8 +321,8 @@ figura(['legado2/primera-ejecucion.png', 'legado2/menu-stocks.png'],
 doc.add_heading('4. legado3.bin: Knight Lore (Amstrad CPC)', 1)
 parrafo('La cabecera `MV - SNA` indica un snapshot de Amstrad CPC: una copia de la memoria y de los registros '
         'del Z80 en un instante. Es de la versión 3, de un CPC 6128, guardado con el emulador Arnold, y la RAM va '
-        'comprimida (RLE) en un bloque `MEM0`. Un script propio (`sna_mem0.py`) la descomprime: 64 KB con el texto '
-        '«COPYRIGHT 1984 A.C.G.» (Ultimate Play the Game) y sin indicios de protección. La pantalla guardada está '
+        'comprimida (RLE) en un bloque `MEM0`. Un script propio (`sna_mem0.py`) la descomprime en 64 KB, que contienen el '
+        'texto «COPYRIGHT 1984 A.C.G.» (Ultimate Play the Game) y ningún indicio de protección. La pantalla guardada está '
         'vacía (`sna_pantalla.py`), porque el snapshot se tomó mientras el juego borraba la pantalla.')
 vineta('**Caprice32** (compilado en WSL) no carga el fichero: «Error loading snapshot: zero size». Solo lee la '
        'RAM sin comprimir y la cabecera dice 0 KB.')
@@ -342,7 +342,7 @@ figura(['legado3/i3-knight-lore-menu.png', 'legado3/i12-segunda-sala.png'],
 doc.add_heading('5. Canción en euskera con TextAssist', 1)
 parrafo('TextAssist se distribuía con la Sound Blaster 16 para Windows 3.1. La primera idea fue instalarlo '
         'desde el CD de la SB16 (Internet Archive) en un Windows 3.1 sobre **DOSBox-X**, que emula esa tarjeta. '
-        'El camino fue largo (22 intentos de Imad y 8 de Ainhoa en el anexo A); estos fueron los obstáculos:')
+        'Hicieron falta 22 intentos de Imad y 8 de Ainhoa, recogidos en el anexo A. Estos fueron los obstáculos:')
 vineta('El instalador solo ofrece TextAssist si la tarjeta tiene el chip ASP. Con `enable asp = true` se instala, '
        'pero Texto\'LE dice «The speech engine cannot be opened». Ni copiar `CSPMAN.DLL` ni un parche de un byte '
        'en `CTSW.EXE`, el servidor de voz, lo resolvieron.')
